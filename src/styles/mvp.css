@@ -1,0 +1,271 @@
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.task-grid .card {
+  margin: 0;
+}
+.task-image {
+  display: block;
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  margin: 16px auto;
+  border-radius: 16px;
+}
+.thumbnail {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+.sample {
+  white-space: pre-wrap;
+}
+form button {
+  margin-top: 12px;
+}
+audio {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.message {
+  padding: 14px;
+  border-radius: 12px;
+  background: #e0f2e9;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.message.error {
+  background: #fee2e2;
+  color: #8b2222;
+}
+.diff {
+  display: inline-block;
+  margin: 3px;
+  padding: 3px 5px;
+  border-radius: 5px;
+}
+.diff.correct {
+  background: #dcfce7;
+}
+.diff.wrong,
+.diff.skip,
+.diff.extra {
+  background: #fecaca;
+}
+.diff.unread {
+  background: #e5e7eb;
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.history-row span {
+  font-size: 12px;
+  min-width: 135px;
+}
+.history-row meter {
+  flex: 1;
+}
+.history-row b {
+  min-width: 30px;
+}
+.nav {
+  overflow-x: auto;
+  justify-content: flex-start;
+}
+.nav button {
+  white-space: nowrap;
+}
+.row {
+  flex-wrap: wrap;
+}
+.content {
+  padding-bottom: 110px;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.metric strong {
+  font-size: 26px;
+}
+@media (max-width: 500px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .head h1 {
+    font-size: 21px;
+  }
+  .content {
+    padding: 12px 12px 120px;
+  }
+}
+fieldset {
+  border: 1px solid #dcebed;
+  border-radius: 12px;
+  margin: 14px 0;
+  padding: 12px;
+}
+.candidate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 12px 6px 0;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+}
+td,
+th {
+  border: 1px solid #dcebed;
+  padding: 8px;
+  text-align: left;
+}
+.table-scroll {
+  overflow: auto;
+}
+.table-scroll input {
+  min-width: 65px;
+  padding: 7px;
+}
+.table-scroll th {
+  white-space: nowrap;
+}
+@media print {
+  body {
+    background: white;
+  }
+  .app {
+    max-width: none;
+  }
+  .nav,
+  button,
+  form button,
+  #legacyFile,
+  .head .badge {
+    display: none !important;
+  }
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .table-scroll {
+    overflow: visible;
+  }
+  table {
+    font-size: 10px;
+  }
+  td,
+  th {
+    padding: 3px;
+  }
+  .history-row {
+    padding: 2px;
+  }
+  audio {
+    display: none;
+  }
+  .message {
+    display: none;
+  }
+}
+.minute-clock {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 700;
+  margin: 16px 0;
+}
+.reading-monitor {
+  border: 2px solid #168b76;
+  border-radius: 20px;
+  padding: 20px;
+  background: #f5fbf9;
+  color: #193e4a;
+  margin: 18px 0;
+}
+.reading-chart {
+  background: white;
+  border-radius: 22px;
+  padding: 12px;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.reading-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+.reading-chart circle[role="button"] {
+  cursor: pointer;
+}
+.reading-chart circle[role="button"]:focus {
+  outline: none;
+  stroke: #164e63;
+  stroke-width: 5;
+}
+.month-detail {
+  font-weight: 650;
+  min-height: 28px;
+}
+.norm-table td,
+.norm-table th {
+  border: 0;
+  padding: 5px 10px;
+}
+.monitor-filters {
+  align-items: end;
+}
+.monitor-filters label {
+  min-width: 145px;
+}
+.monitor-filters input[type="number"] {
+  max-width: 140px;
+}
+.reading-monitor > .grid {
+  margin: 18px 0;
+}
+@media (max-width: 600px) {
+  .reading-monitor {
+    padding: 12px;
+  }
+  .monitor-filters {
+    gap: 8px;
+  }
+  .monitor-filters label {
+    min-width: 0;
+    flex: 1 1 140px;
+  }
+}
+@media print {
+  .reading-monitor {
+    border: 0;
+    padding: 0;
+  }
+  .monitor-filters {
+    display: none;
+  }
+  .reading-chart svg {
+    min-width: 0;
+  }
+  .reading-chart {
+    padding: 0;
+    overflow: visible;
+    break-inside: avoid;
+  }
+}

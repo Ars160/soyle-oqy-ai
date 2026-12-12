@@ -1,0 +1,1246 @@
+[
+  {
+    "id": "G1-01",
+    "grade": 1,
+    "title": "Менің отбасым",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G1-01.webp",
+    "image_approved": true,
+    "learning_goal": "Отбасы мүшелерін таныстыру",
+    "questions": [
+      "Суретте кімдер бар?",
+      "Отбасы мүшелері не істеп жатыр?",
+      "Олардың көңіл күйі қандай?"
+    ],
+    "target_words": ["отбасы", "ата", "әже", "ана", "әке", "бауыр"],
+    "speaking_task": "Суреттегі отбасы туралы 2–3 сөйлем айт.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-02",
+    "grade": 1,
+    "title": "Менің ойыншықтарым",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G1-02.webp",
+    "image_approved": false,
+    "learning_goal": "Ойыншықтарды атап, белгілерін сипаттау",
+    "questions": [
+      "Қандай ойыншықтар көріп тұрсың?",
+      "Олардың түсі қандай?",
+      "Балалар немен ойнап жүр?"
+    ],
+    "target_words": ["ойыншық", "қуыршақ", "мәшине", "қонжық", "құрастыру"],
+    "speaking_task": "Өзіңе ұнайтын ойыншықты сипатта.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-03",
+    "grade": 1,
+    "title": "Саябақтағы балалар",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G1-03.webp",
+    "image_approved": true,
+    "learning_goal": "Балалардың әрекетін сипаттау",
+    "questions": [
+      "Балалар қайда жүр?",
+      "Олар не істеп жатыр?",
+      "Саябақта қандай заттар бар?"
+    ],
+    "target_words": ["саябақ", "әткеншек", "сырғанақ", "серуен", "қуаныш"],
+    "speaking_task": "Саябақтағы балалар туралы әңгімеле.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-04",
+    "grade": 1,
+    "title": "Үй жануарлары",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G1-04.webp",
+    "image_approved": true,
+    "learning_goal": "Жануарларды тану және сипаттау",
+    "questions": [
+      "Қандай жануарлар бейнеленген?",
+      "Олар не істеп жүр?",
+      "Жануарларға қалай қамқорлық жасаймыз?"
+    ],
+    "target_words": ["мысық", "ит", "күшік", "марғау", "қорек"],
+    "speaking_task": "Екі жануарды атап, олардың әрекетін айт.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-05",
+    "grade": 1,
+    "title": "Менің сыныбым",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G1-05.webp",
+    "image_approved": true,
+    "learning_goal": "Мектептегі заттар мен әрекеттерді атау",
+    "questions": [
+      "Сыныпта кімдер бар?",
+      "Оқушылар не істеп отыр?",
+      "Сыныпта қандай оқу құралдары бар?"
+    ],
+    "target_words": ["сынып", "мұғалім", "тақта", "парта", "дәптер"],
+    "speaking_task": "Өз сыныбың туралы 2–3 сөйлем айт.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-06",
+    "grade": 1,
+    "title": "Күзгі бақ",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G1-06.webp",
+    "image_approved": true,
+    "learning_goal": "Күз мезгілінің белгілерін сипаттау",
+    "questions": [
+      "Жылдың қай мезгілі?",
+      "Жапырақтардың түсі қандай?",
+      "Балалар бақта не істеп жүр?"
+    ],
+    "target_words": ["күз", "жапырақ", "сарғаю", "жеміс", "бақ"],
+    "speaking_task": "Күзгі бақты сипатта.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-07",
+    "grade": 1,
+    "title": "Қысқы ойындар",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G1-07.webp",
+    "image_approved": true,
+    "learning_goal": "Қысқы әрекеттерді баяндау",
+    "questions": [
+      "Суретте қай мезгіл?",
+      "Балалар қандай ойын ойнап жүр?",
+      "Олар қалай киінген?"
+    ],
+    "target_words": ["қар", "шана", "аққала", "қолғап", "сырғанау"],
+    "speaking_task": "Қысқы ойындар туралы әңгімеле.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-08",
+    "grade": 1,
+    "title": "Туған күн",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G1-08.webp",
+    "image_approved": true,
+    "learning_goal": "Мерекелік жағдайды сипаттау",
+    "questions": [
+      "Кімнің туған күні?",
+      "Балалар не істеп жатыр?",
+      "Дастарқанда не бар?"
+    ],
+    "target_words": ["туған күн", "торт", "сыйлық", "шар", "құттықтау"],
+    "speaking_task": "Туған күн кеші туралы әңгімеле.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-09",
+    "grade": 1,
+    "title": "Көктемгі гүлдер",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G1-09.webp",
+    "image_approved": true,
+    "learning_goal": "Көктемдегі табиғат өзгерістерін атау",
+    "questions": [
+      "Қандай гүлдер көріп тұрсың?",
+      "Гүлдердің түсі қандай?",
+      "Өсімдіктерге не қажет?"
+    ],
+    "target_words": ["көктем", "гүл", "бүршік", "суару", "құлпыру"],
+    "speaking_task": "Көктемгі гүлдер туралы 2–3 сөйлем құрастыр.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G1-10",
+    "grade": 1,
+    "title": "Жазғы демалыс",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G1-10.webp",
+    "image_approved": true,
+    "learning_goal": "Демалыс кезіндегі әрекеттерді байланыстыру",
+    "questions": [
+      "Балалар қайда демалып жүр?",
+      "Олар не істеп жатыр?",
+      "Сен жазда қалай демаласың?"
+    ],
+    "target_words": ["жаз", "демалыс", "саяхат", "серуен", "табиғат"],
+    "speaking_task": "Суретке қарап жазғы демалыс туралы әңгіме айт.",
+    "min_sentences": 2,
+    "max_sentences": 3,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-01",
+    "grade": 2,
+    "title": "Мектеп бақшасындағы еңбек",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G2-01.webp",
+    "image_approved": true,
+    "learning_goal": "Бірлескен еңбекті сипаттау",
+    "questions": [
+      "Балалар қайда жұмыс істеп жүр?",
+      "Кім қандай жұмыс атқарып жатыр?",
+      "Еңбектің нәтижесі қандай болады?"
+    ],
+    "target_words": ["бақша", "көшет", "топырақ", "суару", "еңбекқорлық"],
+    "speaking_task": "Мектеп бақшасындағы жұмысты ретімен баянда.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-02",
+    "grade": 2,
+    "title": "Достардың көмегі",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G2-02.webp",
+    "image_approved": false,
+    "learning_goal": "Өзара көмекті түсіндіру",
+    "questions": [
+      "Қандай жағдай болды?",
+      "Достар бір-біріне қалай көмектесті?",
+      "Көмек алған баланың көңіл күйі қандай?"
+    ],
+    "target_words": ["достық", "көмек", "жанашырлық", "қолдау", "алғыс"],
+    "speaking_task": "Достардың көмегі туралы 4–5 сөйлем айт.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-03",
+    "grade": 2,
+    "title": "Кітапханадағы қызықты күн",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G2-03.webp",
+    "image_approved": true,
+    "learning_goal": "Кітапханадағы әрекеттерді сипаттау",
+    "questions": [
+      "Балалар қайда келді?",
+      "Олар қандай кітаптарды қарап отыр?",
+      "Кітап оқудың қандай пайдасы бар?"
+    ],
+    "target_words": ["кітапхана", "кітапханашы", "сөре", "ертегі", "оқу"],
+    "speaking_task": "Кітапханадағы қызықты күнді әңгімеле.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-04",
+    "grade": 2,
+    "title": "Жануарларға қамқорлық",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G2-04.webp",
+    "image_approved": false,
+    "learning_goal": "Жануарларға қамқорлықтың маңызын түсіндіру",
+    "questions": [
+      "Балалар қандай жануарға көмектесіп жатыр?",
+      "Олар не істеді?",
+      "Жануарларды не үшін қорғау керек?"
+    ],
+    "target_words": [
+      "қамқорлық",
+      "қорек",
+      "баспана",
+      "жанашырлық",
+      "мейірімділік"
+    ],
+    "speaking_task": "Жануарларға жасалған көмекті баянда.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-05",
+    "grade": 2,
+    "title": "Отбасылық демалыс",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G2-05.webp",
+    "image_approved": true,
+    "learning_goal": "Отбасылық әрекеттерді байланыстырып айту",
+    "questions": [
+      "Отбасы қайда демалып жүр?",
+      "Балалар не істеп жатыр?",
+      "Бірге демалудың қандай пайдасы бар?"
+    ],
+    "target_words": ["отбасы", "серуен", "шатыр", "дастарқан", "қуаныш"],
+    "speaking_task": "Отбасылық демалыс туралы 4–5 сөйлем құрастыр.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-06",
+    "grade": 2,
+    "title": "Наурыз мерекесі",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G2-06.webp",
+    "image_approved": true,
+    "learning_goal": "Ұлттық мерекені сипаттау",
+    "questions": [
+      "Қандай мереке өтіп жатыр?",
+      "Қандай ұлттық тағамдар мен киімдер бар?",
+      "Адамдар мерекені қалай атап өтуде?"
+    ],
+    "target_words": ["Наурыз", "наурызкөже", "киіз үй", "бауырсақ", "дәстүр"],
+    "speaking_task": "Наурыз мерекесінің қызықты сәттерін баянда.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-07",
+    "grade": 2,
+    "title": "Ормандағы серуен",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G2-07.webp",
+    "image_approved": true,
+    "learning_goal": "Табиғатты бақылау әрекеттерін баяндау",
+    "questions": [
+      "Балалар орманда нені бақылап жүр?",
+      "Олар қандай құралдарды қолдануда?",
+      "Орманда қандай ережелерді сақтау керек?"
+    ],
+    "target_words": ["орман", "дүрбі", "үлкейткіш әйнек", "бақылау", "зерттеу"],
+    "speaking_task": "Балалардың орманға саяхатын әңгімеле.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-08",
+    "grade": 2,
+    "title": "Аулада тазалық сақтау",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G2-08.webp",
+    "image_approved": true,
+    "learning_goal": "Тазалық пен жауапкершілікті түсіндіру",
+    "questions": [
+      "Балалар қандай жұмыстар атқарып жатыр?",
+      "Қоқысты не үшін сұрыптайды?",
+      "Тазалықтың қандай пайдасы бар?"
+    ],
+    "target_words": [
+      "тазалық",
+      "қалдық",
+      "сұрыптау",
+      "қайта өңдеу",
+      "жауапкершілік"
+    ],
+    "speaking_task": "Ауланы тазалау жұмысының барысын баянда.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-09",
+    "grade": 2,
+    "title": "Спорттық жарыс",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G2-09.webp",
+    "image_approved": true,
+    "learning_goal": "Жарыс барысы мен нәтижесін сипаттау",
+    "questions": [
+      "Балалар қандай жарысқа қатысып жатыр?",
+      "Достары оларды қалай қолдауда?",
+      "Жеңімпаз қалай анықталады?"
+    ],
+    "target_words": ["жарыс", "мәре", "жанкүйер", "жеңімпаз", "марапат"],
+    "speaking_task": "Спорттық жарыс туралы 4–5 сөйлем айт.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G2-10",
+    "grade": 2,
+    "title": "Мектептегі қызықты сабақ",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G2-10.webp",
+    "image_approved": false,
+    "learning_goal": "Тәжірибенің кезеңдерін сипаттау",
+    "questions": [
+      "Балалар қандай тәжірибе жасап жатыр?",
+      "Өсімдіктердің қандай айырмашылығы бар?",
+      "Өсімдікке не үшін су қажет?"
+    ],
+    "target_words": ["тәжірибе", "тұқым", "көшет", "топырақ", "бақылау"],
+    "speaking_task": "Тәжірибенің басталуын, барысын және нәтижесін баянда.",
+    "min_sentences": 4,
+    "max_sentences": 5,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-01",
+    "grade": 3,
+    "title": "Жақсылық жасау",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G3-01.webp",
+    "image_approved": true,
+    "learning_goal": "Жақсы әрекеттің себебі мен нәтижесін түсіндіру",
+    "questions": [
+      "Балалар кімге көмектесті?",
+      "Олар не үшін көмектесті?",
+      "Бұл әрекет қандай нәтиже берді?"
+    ],
+    "target_words": [
+      "қайырымдылық",
+      "ізеттілік",
+      "жанашырлық",
+      "алғыс",
+      "игі іс"
+    ],
+    "speaking_task": "Балалардың жасаған жақсылығын оқиға ретімен баянда.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-02",
+    "grade": 3,
+    "title": "Жоғалған күшікті табу",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G3-02.webp",
+    "image_approved": false,
+    "learning_goal": "Мәселені және оны шешу жолын сипаттау",
+    "questions": [
+      "Балалар күшікті қайдан тапты?",
+      "Оған қалай көмектесті?",
+      "Күшіктің иесін қалай табуға болады?"
+    ],
+    "target_words": ["жоғалу", "іздеу", "хабарландыру", "қамқорлық", "қуаныш"],
+    "speaking_task": "Күшіктің табылу оқиғасын басынан аяғына дейін әңгімеле.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-03",
+    "grade": 3,
+    "title": "Табиғатты аялау",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G3-03.webp",
+    "image_approved": true,
+    "learning_goal": "Экологиялық мәселенің шешімін түсіндіру",
+    "questions": [
+      "Балалар қандай мәселені байқады?",
+      "Олар қандай пайдалы жұмыс істеді?",
+      "Табиғатты ластау қандай зиян келтіреді?"
+    ],
+    "target_words": ["қоршаған орта", "көшет", "қалдық", "сұрыптау", "қорғау"],
+    "speaking_task": "Балалардың табиғатты қорғау әрекетін түсіндір.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-04",
+    "grade": 3,
+    "title": "Достықтың күші",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G3-04.webp",
+    "image_approved": false,
+    "learning_goal": "Қиын жағдайда көмектесудің маңызын талдау",
+    "questions": [
+      "Бала қандай қиындыққа тап болды?",
+      "Достары не істеді?",
+      "Достық қандай қасиеттер арқылы көрінеді?"
+    ],
+    "target_words": ["сенім", "қолдау", "жарақат", "жанашырлық", "ынтымақ"],
+    "speaking_task": "Оқиғаның қиындығын, көмекті және нәтижесін баянда.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-05",
+    "grade": 3,
+    "title": "Мектептегі ғылыми тәжірибе",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G3-05.webp",
+    "image_approved": true,
+    "learning_goal": "Тәжірибенің себеп-салдарын түсіндіру",
+    "questions": [
+      "Балалар қандай тәжірибе жасады?",
+      "Қандай өзгеріс байқалды?",
+      "Қандай қауіпсіздік ережелері сақталды?"
+    ],
+    "target_words": ["болжам", "реакция", "көпіршік", "бақылау", "қорытынды"],
+    "speaking_task": "Тәжірибенің кезеңдерін және нәтижесін түсіндір.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-06",
+    "grade": 3,
+    "title": "Ауылдағы бір күн",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G3-06.webp",
+    "image_approved": true,
+    "learning_goal": "Ауыл тіршілігі мен еңбектің маңызын баяндау",
+    "questions": [
+      "Балалар ауылда кімдерге көмектесті?",
+      "Олар қандай жұмыстар атқарды?",
+      "Ауыл өмірінің ерекшелігі неде?"
+    ],
+    "target_words": ["жайылым", "қозы", "жем", "еңбекқорлық", "қонақжайлық"],
+    "speaking_task": "Ауылдағы бір күнді таңертеңнен кешке дейін баянда.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-07",
+    "grade": 3,
+    "title": "Жол қауіпсіздігі",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G3-07.webp",
+    "image_approved": true,
+    "learning_goal": "Қауіпсіз әрекеттердің себебін түсіндіру",
+    "questions": [
+      "Балалар жолдан қай жерден өтіп жатыр?",
+      "Бағдаршам нені білдіреді?",
+      "Ережені сақтамау қандай қауіп тудырады?"
+    ],
+    "target_words": [
+      "бағдаршам",
+      "жаяу жүргінші",
+      "өткел",
+      "сақтық",
+      "жауапкершілік"
+    ],
+    "speaking_task": "Жолдан қауіпсіз өтудің тәртібін әңгімеле.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-08",
+    "grade": 3,
+    "title": "Құстарға қамқорлық",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G3-08.webp",
+    "image_approved": false,
+    "learning_goal": "Құстарға көмектесудің қажеттілігін дәлелдеу",
+    "questions": [
+      "Қыста құстар қандай қиындыққа тап болады?",
+      "Балалар оларға қалай көмектесті?",
+      "Көмектің нәтижесі қандай?"
+    ],
+    "target_words": ["жемсауыт", "қорек", "қыстау", "дән", "жанашырлық"],
+    "speaking_task": "Құстарға қамқорлық туралы оқиға құрастыр.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-09",
+    "grade": 3,
+    "title": "Ұлттық ойындар",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G3-09.webp",
+    "image_approved": true,
+    "learning_goal": "Ұлттық ойындардың ерекшелігі мен маңызын түсіндіру",
+    "questions": [
+      "Балалар қандай ойындар ойнап жүр?",
+      "Ойыншылар қандай ережелерді сақтайды?",
+      "Ұлттық ойындар нені үйретеді?"
+    ],
+    "target_words": ["асық", "сақа", "арқан тартыс", "мергендік", "мұра"],
+    "speaking_task": "Ұлттық ойындар мерекесін баяндап, өз пікіріңді айт.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G3-10",
+    "grade": 3,
+    "title": "Арманымдағы мамандық",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G3-10.webp",
+    "image_approved": true,
+    "learning_goal": "Мамандық таңдауын негіздеу",
+    "questions": [
+      "Қандай мамандықтар бейнеленген?",
+      "Бұл мамандықтардың қоғамға пайдасы қандай?",
+      "Сен кім болғың келеді және неліктен?"
+    ],
+    "target_words": ["мамандық", "болашақ", "ғалым", "инженер", "еңбекқорлық"],
+    "speaking_task": "Армандаған мамандығың туралы 6–8 сөйлем құрастыр.",
+    "min_sentences": 6,
+    "max_sentences": 8,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-01",
+    "grade": 4,
+    "title": "Табиғатты қорғау",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G4-01.webp",
+    "image_approved": true,
+    "learning_goal": "Экологиялық мәселені талдау",
+    "questions": [
+      "Қандай мәселе көрсетілген?",
+      "Балалар оны қалай шешіп жатыр?",
+      "Тағы қандай шешім ұсынар едің?"
+    ],
+    "target_words": [
+      "экология",
+      "ластану",
+      "қалдық",
+      "көгалдандыру",
+      "экологиялық мәдениет"
+    ],
+    "speaking_task": "Табиғатты қорғау жолдарын мысалмен дәлелде.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-02",
+    "grade": 4,
+    "title": "Болашақтың ақылды мектебі",
+    "difficulty": "Жеңіл",
+    "image_path": "assets/images/G4-02.webp",
+    "image_approved": true,
+    "learning_goal": "Технологиялардың пайдасы мен шектеулерін түсіндіру",
+    "questions": [
+      "Ақылды мектептің ерекшелігі қандай?",
+      "Роботтар қандай көмек бере алады?",
+      "Технологияның қандай кемшілігі болуы мүмкін?"
+    ],
+    "target_words": [
+      "жасанды интеллект",
+      "робот",
+      "виртуалды шындық",
+      "автоматтандыру",
+      "жаңашылдық"
+    ],
+    "speaking_task": "Өзің армандаған ақылды мектепті сипатта.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-03",
+    "grade": 4,
+    "title": "Ауылдың болашағы",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G4-03.webp",
+    "image_approved": true,
+    "learning_goal": "Ауыл дамуына қатысты ұсыныс жасау",
+    "questions": [
+      "Болашақ ауылда қандай жаңалықтар бар?",
+      "Жаңартылатын энергияның пайдасы қандай?",
+      "Ауылды дамыту үшін не істеу керек?"
+    ],
+    "target_words": [
+      "жылыжай",
+      "дрон",
+      "цифрландыру",
+      "инфрақұрылым",
+      "жаңартылатын энергия"
+    ],
+    "speaking_task": "Болашақ ауылды сипаттап, үш ұсыныс жаса.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-04",
+    "grade": 4,
+    "title": "Достық пен жауапкершілік",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G4-04.webp",
+    "image_approved": true,
+    "learning_goal": "Ортақ жұмыстағы жауапкершілікті бағалау",
+    "questions": [
+      "Балалар қандай ортақ жұмыс атқаруда?",
+      "Міндет орындалмаса не болады?",
+      "Достық пен жауапкершілік қалай байланысады?"
+    ],
+    "target_words": [
+      "ынтымақтастық",
+      "міндет",
+      "сенім",
+      "бастамашылдық",
+      "адалдық"
+    ],
+    "speaking_task": "Жауапкершіліктің достыққа әсерін мысалмен дәлелде.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-05",
+    "grade": 4,
+    "title": "Су ресурстарын сақтау",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G4-05.webp",
+    "image_approved": true,
+    "learning_goal": "Су тапшылығының себептері мен шешімдерін талдау",
+    "questions": [
+      "Су неліктен маңызды?",
+      "Су қалай ластануы мүмкін?",
+      "Суды үнемдеудің қандай жолдарын ұсынасың?"
+    ],
+    "target_words": [
+      "су ресурстары",
+      "тұщы су",
+      "су тапшылығы",
+      "үнемдеу",
+      "қайта пайдалану"
+    ],
+    "speaking_task": "Суды сақтау туралы дәлелді әңгіме құрастыр.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-06",
+    "grade": 4,
+    "title": "Ғарышқа саяхат",
+    "difficulty": "Орташа",
+    "image_path": "assets/images/G4-06.webp",
+    "image_approved": true,
+    "learning_goal": "Ғарыштық зерттеудің маңызын түсіндіру",
+    "questions": [
+      "Балалар қандай ғарыштық нысандарды зерттеп жатыр?",
+      "Ғарыштық зерттеудің пайдасы қандай?",
+      "Ғарышкер болсаң нені зерттер едің?"
+    ],
+    "target_words": [
+      "орбита",
+      "ғарышкер",
+      "жасанды серік",
+      "салмақсыздық",
+      "ғарыш станциясы"
+    ],
+    "speaking_task": "Қиялдағы ғарыш сапарыңды баяндап, зерттеу мақсатыңды түсіндір.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-07",
+    "grade": 4,
+    "title": "Еріктілердің игі ісі",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G4-07.webp",
+    "image_approved": true,
+    "learning_goal": "Қайырымдылық әрекеттерінің қоғамдық пайдасын бағалау",
+    "questions": [
+      "Еріктілер қандай жұмыстар атқарып жатыр?",
+      "Олардың көмегі кімдерге пайдалы?",
+      "Өзің қандай жоба ұйымдастырар едің?"
+    ],
+    "target_words": [
+      "ерікті",
+      "қайырымдылық",
+      "ізгілік",
+      "бастамашылдық",
+      "қоғам"
+    ],
+    "speaking_task": "Еріктілер жобасын ұсынып, оның пайдасын дәлелде.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-08",
+    "grade": 4,
+    "title": "Ұлттық мәдениетті сақтау",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G4-08.webp",
+    "image_approved": true,
+    "learning_goal": "Мәдени мұраны сақтаудың маңызын дәлелдеу",
+    "questions": [
+      "Қандай ұлттық құндылықтар бейнеленген?",
+      "Дәстүрлерді не үшін сақтау қажет?",
+      "Балалар мәдени мұраны қалай насихаттай алады?"
+    ],
+    "target_words": [
+      "рухани мұра",
+      "ою-өрнек",
+      "қолөнер",
+      "құндылық",
+      "ұрпақ сабақтастығы"
+    ],
+    "speaking_task": "Ұлттық мәдениетті сақтаудың үш жолын ұсын.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-09",
+    "grade": 4,
+    "title": "Қауіпсіз интернет",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G4-09.webp",
+    "image_approved": true,
+    "learning_goal": "Цифрлық қауіптерді анықтап, шешім ұсыну",
+    "questions": [
+      "Интернетте қандай қауіптер бар?",
+      "Жеке ақпаратты қалай қорғаймыз?",
+      "Досың күдікті хабарлама алса не істеуі керек?"
+    ],
+    "target_words": [
+      "киберқауіпсіздік",
+      "құпиясөз",
+      "күдікті сілтеме",
+      "кибербуллинг",
+      "цифрлық із"
+    ],
+    "speaking_task": "Интернеттегі қауіпсіз әрекеттерді дәлелдермен түсіндір.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  },
+  {
+    "id": "G4-10",
+    "grade": 4,
+    "title": "Менің болашақ қалам",
+    "difficulty": "Күрделі",
+    "image_path": "assets/images/G4-10.webp",
+    "image_approved": true,
+    "learning_goal": "Экологиялық әрі қолайлы қала моделін ұсыну",
+    "questions": [
+      "Болашақ қаланың ерекшелігі қандай?",
+      "Ақылды технологиялар не үшін қажет?",
+      "Қаладағы қандай мәселені бірінші шешер едің?"
+    ],
+    "target_words": [
+      "инфрақұрылым",
+      "көгалдандыру",
+      "электр көлігі",
+      "автоматтандыру",
+      "тұрақты даму"
+    ],
+    "speaking_task": "Болашақ қалаңды сипаттап, үш жаңалығыңды дәлелде.",
+    "min_sentences": 8,
+    "max_sentences": 12,
+    "assessment_criteria": [
+      "topic_relevance",
+      "vocabulary_diversity",
+      "sentence_structure",
+      "coherence",
+      "independent_speaking"
+    ],
+    "status": "image_attached",
+    "version": 1,
+    "review_status": "needs_content_verification",
+    "published_at": null
+  }
+]

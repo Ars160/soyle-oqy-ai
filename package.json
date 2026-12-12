@@ -1,0 +1,31 @@
+{
+  "name": "soyle-oqy-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"node --watch server/index.js\" \"vite --host 127.0.0.1\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test tests/analysis.test.js tests/server.test.js tests/database.test.js tests/learning.test.js tests/views.test.js tests/styles.test.js tests/monitor.test.js tests/design.test.js tests/management.test.js tests/feedback.test.js tests/student.test.js tests/student-results.test.js tests/assessment.test.js",
+    "setup:teacher": "node scripts/create-teacher.js",
+    "format": "prettier --write src server scripts tests vite.config.js index.html package.json"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.0",
+    "multer": "^2.0.2",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.2",
+    "vite": "^7.3.0"
+  }
+}

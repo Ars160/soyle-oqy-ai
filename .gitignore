@@ -1,0 +1,13 @@
+# Local Netlify folder
+.netlify
+
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.npm-cache/
+
+.local-teacher.json
+.qa/

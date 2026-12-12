@@ -1,0 +1,520 @@
+.dictionary-heading {
+  margin-bottom: 22px;
+}
+.dictionary-heading h1 {
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+.dictionary-tabs {
+  gap: 7px;
+  padding-bottom: 13px;
+  margin-bottom: 22px;
+}
+.dictionary-tabs > button {
+  padding: 10px 14px;
+  min-height: 44px;
+  gap: 9px;
+  font-size: 13px;
+}
+.dictionary-tabs > button > small {
+  font-size: 11px;
+  background: #edf1e5;
+  color: #768568;
+  padding: 2px 6px;
+  line-height: 1.5;
+  border-radius: 5px;
+}
+.dictionary-tabs > button.is-active > small {
+  background: #dce9cc;
+  color: #54743d;
+}
+.dictionary-tabs > button > small {
+  color: #536445;
+}
+.dictionary-tabs > button:is(:hover, :focus-visible):not(:disabled) {
+  background: #edf3e6;
+  color: #315d3e;
+  border-color: #d5e1c8;
+  box-shadow: none;
+}
+.dictionary-tabs > button.is-active:is(:hover, :focus-visible):not(:disabled) {
+  background: #dce9cc;
+  color: #294c33;
+  border-color: #bdcfa8;
+}
+.dictionary-tabs > button:is(:hover, :focus-visible) > small {
+  background: #dce8cf;
+  color: #405f2c;
+}
+.dictionary-tabs > button > .icon {
+  color: inherit;
+}
+.learner-word .word-open:is(:hover, :focus-visible):not(:disabled) {
+  background: transparent;
+  color: #315d3e;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.study-word-nav > button:is(:hover, :focus-visible):not(:disabled) {
+  background: #e3edd8;
+  color: #3f6131;
+  border-color: #c5d6b2;
+}
+.dictionary-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 220px) auto;
+  align-items: end;
+  padding: 14px 16px;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.dictionary-controls label {
+  font-size: 12px;
+}
+.dictionary-controls input,
+.dictionary-controls select {
+  height: 42px;
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.dictionary-controls > span {
+  font-size: 12px;
+  padding: 12px 0;
+}
+.learner-word-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.learner-word {
+  padding: 17px 18px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.learner-word > div {
+  align-items: center;
+  gap: 10px;
+}
+.learner-word h2 {
+  font-size: 21px;
+  line-height: 1.45;
+}
+.learner-word .word-status {
+  font-size: 10px;
+  padding: 4px 7px;
+}
+.learner-word > p.word-example {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.word-example.is-collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.learner-word > .word-example-toggle {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 4px 0;
+  margin: 0;
+  background: transparent;
+  color: #718563;
+  border: 0;
+  box-shadow: none;
+  font-size: 12px;
+}
+.learner-word > .word-example-toggle:hover:not(:disabled) {
+  background: transparent;
+  color: #385e2f;
+  box-shadow: none;
+}
+.learner-word > footer {
+  border-top: 1px solid #edf0e7;
+  padding-top: 8px;
+  margin-top: 0;
+}
+.learner-word .word-open {
+  background: transparent;
+  color: #567645;
+  border: 0;
+  box-shadow: none;
+  font-size: 12px;
+  padding: 8px 0;
+  min-height: 40px;
+  gap: 10px;
+}
+.word-open > .icon {
+  width: 16px;
+  height: 16px;
+}
+.word-full-example summary {
+  font-size: 12px;
+  color: #718563;
+  cursor: pointer;
+  min-height: 30px;
+  align-content: center;
+}
+.word-full-example > p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #607253;
+  overflow-wrap: anywhere;
+}
+.study-panel.is-compact {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 23px 25px;
+}
+.study-toolbar {
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.study-word-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.study-word-nav > button {
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #f4f7ee;
+  border: 1px solid #dfe8d4;
+  color: #6c8755;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.study-word-nav > button > .icon {
+  width: 18px;
+  height: 18px;
+}
+.study-word-nav .previous-arrow {
+  transform: rotate(180deg);
+}
+.study-word-nav > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6e805e;
+  min-width: 45px;
+  text-align: center;
+}
+.study-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.study-answer-area,
+.study-reference {
+  min-width: 0;
+}
+.study-panel.is-compact .study-reference .study-card.is-visible {
+  margin: 0;
+  padding: 20px;
+  background: #f3f7eb;
+}
+.study-reference .study-hint {
+  margin: 0;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 18px;
+  gap: 13px;
+}
+.study-reference .study-hint > button {
+  width: auto;
+}
+.study-action-row {
+  display: flex;
+}
+.study-action-row > .study-primary {
+  min-width: 155px;
+}
+.practice-empty {
+  padding: 35px 25px;
+  border: 1px solid #dfe7d7;
+  border-radius: 15px;
+  background: #fff;
+  text-align: center;
+}
+.study-complete {
+  padding: 20px;
+  border: 1px solid #d7e5c9;
+  background: #f2f8eb;
+  border-radius: 12px;
+}
+.study-complete > .tile-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+}
+.study-complete h3 {
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+.study-complete p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #657a53;
+  margin: 0 0 15px;
+}
+.practice-empty > .tile-icon {
+  margin: 0 auto 15px;
+}
+.practice-empty h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+.practice-empty p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #6b7b5e;
+  max-width: 530px;
+  margin: 0 auto 20px;
+}
+.writing-panel {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 25px;
+}
+.writing-panel > .section-heading {
+  margin-bottom: 12px;
+}
+.writing-panel > .section-heading h2 {
+  font-size: 23px;
+}
+.writing-panel > p {
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+.writing-workspace {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.8fr) minmax(0, 2fr);
+  gap: 26px;
+  align-items: start;
+}
+.writing-sidebar {
+  background: #f7faf2;
+  border: 1px solid #e2e9d8;
+  border-radius: 12px;
+  padding: 17px;
+  min-width: 0;
+}
+.writing-sidebar > h3 {
+  font-size: 14px;
+  color: #5a744a;
+  margin: 0 0 13px;
+}
+.writing-word-picker {
+  margin: 0;
+  gap: 8px;
+  max-height: 340px;
+  overflow: auto;
+}
+.writing-word-picker > label {
+  min-height: 40px;
+  font-size: 13px;
+  padding: 8px 10px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.writing-editor {
+  min-width: 0;
+}
+.writing-editor > label {
+  margin-top: 0;
+  font-size: 14px;
+}
+.writing-editor textarea {
+  min-height: 225px;
+  resize: vertical;
+  margin-top: 9px;
+}
+.writing-editor > button {
+  min-height: 44px;
+  font-size: 13px;
+}
+.writing-editor .field-hint {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.writing-history {
+  width: 100%;
+  max-width: none;
+  margin: 28px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.writing-history > h2,
+.writing-history > .learner-note {
+  grid-column: 1/-1;
+}
+.writing-history > h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.writing-history .card {
+  margin: 0;
+  min-width: 0;
+  padding: 20px;
+}
+@media (max-width: 1150px) {
+  .learner-word-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .study-workspace {
+    gap: 20px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .writing-workspace {
+    grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.6fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 750px) {
+  .study-workspace,
+  .writing-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .study-reference .study-hint {
+    flex-direction: row;
+    align-items: center;
+  }
+  .writing-word-picker {
+    max-height: 180px;
+  }
+  .writing-history {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .dictionary-heading h1 {
+    font-size: 28px;
+  }
+  .dictionary-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .dictionary-tabs > button {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 11px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  .dictionary-tabs > button .icon {
+    width: 17px;
+    height: 17px;
+  }
+  .dictionary-tabs > button > small {
+    margin-left: auto;
+    font-size: 10px;
+  }
+  .dictionary-controls {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+    gap: 12px;
+  }
+  .dictionary-controls input,
+  .dictionary-controls select {
+    font-size: 16px;
+    height: 44px;
+  }
+  .dictionary-controls > span {
+    padding: 0;
+  }
+  .learner-word-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  .learner-word {
+    padding: 16px;
+    gap: 9px;
+  }
+  .learner-word h2 {
+    font-size: 20px;
+  }
+  .learner-word > p.word-example {
+    font-size: 13px;
+  }
+  .study-panel.is-compact {
+    padding: 18px 16px;
+  }
+  .study-toolbar {
+    align-items: center;
+    gap: 10px;
+  }
+  .study-toolbar h2 {
+    font-size: 20px;
+  }
+  .study-word-nav {
+    gap: 5px;
+  }
+  .study-word-nav > button {
+    height: 44px;
+    width: 36px;
+    min-height: 44px;
+  }
+  .study-word-nav > span {
+    font-size: 11px;
+    min-width: 35px;
+    max-width: 70px;
+  }
+  .study-counter {
+    font-size: 11px;
+  }
+  .study-panel.is-compact .study-reference .study-card.is-visible {
+    padding: 16px;
+  }
+  .study-action-row > .study-primary {
+    width: 100%;
+  }
+  .study-reference .study-hint {
+    padding: 13px;
+  }
+  .study-reference .study-hint > button {
+    width: auto;
+  }
+  .practice-empty {
+    padding: 25px 18px;
+  }
+  .practice-empty h2 {
+    font-size: 21px;
+  }
+  .writing-panel {
+    padding: 20px 16px;
+  }
+  .writing-panel > .section-heading h2 {
+    font-size: 21px;
+  }
+  .writing-sidebar {
+    padding: 14px;
+  }
+  .writing-sidebar > h3 {
+    font-size: 13px;
+  }
+  .writing-editor textarea {
+    min-height: 190px;
+  }
+  .writing-history .card {
+    padding: 18px;
+  }
+}
