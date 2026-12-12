@@ -32,6 +32,7 @@ import {
   wordMastered,
 } from "./services/student-model.js";
 import { supabase, check, api } from "./services/supabase.js";
+import { restoreSession } from "./services/session-startup.js";
 import {
   loadWorkspace,
   saveSubmission,
@@ -56,6 +57,7 @@ const esc = (v) =>
   );
 const date = (v) => new Date(v).toLocaleString("kk-KZ");
 let workspace = null,
+  sessionPhase = supabase ? "loading" : "ready",
   page = "home",
   activeTask = null,
   recording = false,
@@ -127,6 +129,11 @@ function viewKey(s) {
   ].join("|");
 }
 function render() {
+  if (sessionPhase !== "ready") {
+    app.className = "app auth-app";
+    app.innerHTML = `<main id="main-content" class="session-startup"><section class="session-startup-card" role="${sessionPhase === "loading" ? "status" : "alert"}" aria-live="polite">${sessionPhase === "loading" ? '<span class="session-startup-spinner" aria-hidden="true"></span><h1>Кабинетің ашылып жатыр</h1><p>Бір сәт күте тұр…</p>' : `<h1>Кабинетті ашу мүмкін болмады</h1><p>${esc(error)}</p><button type="button" data-action="session:retry">Қайта көру</button>`}</section></main>`;
+    return;
+  }
   if (!workspace) {
     backHistory.length = 0;
     lastView = null;
@@ -203,6 +210,7 @@ function clearRecording() {
   flow.saved = false;
 }
 async function action(a) {
+  if (a === "session:retry") return boot();
   if (await reviewAiAction(a, { root: app, api, esc })) return;
   if (a === "ui:back") {
     if (recording || processing)
@@ -1368,17 +1376,16 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 async function boot() {
-  render();
-  try {
-    const health = await fetch("/api/health").then((r) => r.json());
-    aiConfigured = health.aiConfigured;
-  } catch {}
-  if (supabase)
-    try {
-      await refresh();
-    } catch (e) {
-      error = friendlyError(e);
-      render();
-    }
+  if (!supabase) { render(); return; }
+  // A sleeping API host must not delay restoring the Supabase session.
+  void fetch("/api/health", { signal: AbortSignal.timeout(10000) })
+    .then((r) => r.json())
+    .then((health) => { aiConfigured = !!health.aiConfigured; })
+    .catch(() => {});
+  await restoreSession(loadWorkspace, {
+    loading() { sessionPhase = "loading"; error = ""; render(); },
+    ready(value) { workspace = value; sessionPhase = "ready"; render(); },
+    failed(e) { error = friendlyError(e); sessionPhase = "error"; render(); },
+  });
 }
 boot();
