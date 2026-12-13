@@ -179,7 +179,7 @@ export async function featureAction(action, w) {
       "\ufeff" +
         (featureState.demo ||
         table?.closest("form")?.dataset.source === "legacy-demo"
-          ? "ДЕМОНСТРАЦИЯ / ескі сайттан көшірілген мысал"
+          ? "Үлгі деректер"
           : "Нақты деректер") +
         "\r\n" +
         quote(basisLabel) +

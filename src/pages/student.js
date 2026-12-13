@@ -21,6 +21,7 @@ export const studentState = {
   selected: [],
   draft: "",
 };
+const exampleReward = (reward) => reward.source_id === "jury-demo-1a-v1";
 const unavailable =
   '<div class="learner-note">Жаңа оқу мүмкіндіктері әзірге бапталуда. Мұғалімге хабарласыңыз.</div>';
 const action = (text, a, cls = "") =>
@@ -97,7 +98,7 @@ function awardsPage(w, esc) {
           .slice(0, 20)
           .map(
             (r) =>
-              `<article class="reward-row"><span class="tile-icon">${icon(r.source_type === "word" ? "cards" : r.source_type === "manual" ? "award" : "exercise")}</span><div><strong>${{ word: "Сөз жаттау", exercise: "Мәтін құрастыру", submission: "Оқу және сөйлеу", manual: "Мұғалім ұпайы" }[r.source_type]}</strong><span>${{ pending: "Мұғалім тексеруін күтуде", approved: "Бекітілген", rejected: "Бекітілмеді" }[r.status]}</span>${r.feedback ? `<p>${esc(r.feedback)}</p>` : ""}</div><b>${r.status === "approved" ? (r.points > 0 ? "+" : "") + r.points : `${r.proposed_points} ұсынылған`}</b></article>`,
+              `<article class="reward-row"><span class="tile-icon">${icon(r.source_type === "word" ? "cards" : r.source_type === "manual" ? "award" : "exercise")}</span><div><strong>${exampleReward(r) ? "Үлгі ұпай" : { word: "Сөз жаттау", exercise: "Мәтін құрастыру", submission: "Оқу және сөйлеу", manual: "Мұғалім ұпайы" }[r.source_type]}</strong><span>${{ pending: "Мұғалім тексеруін күтуде", approved: "Бекітілген", rejected: "Бекітілмеді" }[r.status]}</span>${r.feedback && (!exampleReward(r) || r.feedback !== "Демонстрациялық ұпай: нақты оқушының бағасы емес.") ? `<p>${esc(r.feedback)}</p>` : ""}</div><b>${r.status === "approved" ? (r.points > 0 ? "+" : "") + r.points : `${r.proposed_points} ұсынылған`}</b></article>`,
           )
           .join("") ||
         '<div class="card learner-empty"><p>Алғашқы ұпайларың алда. Сөз жаттап немесе тапсырма орындап баста.</p></div>'

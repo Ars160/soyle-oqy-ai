@@ -107,6 +107,30 @@ test("student pages keep class tasks, hide foreign words and use approved score"
   const board = studentPage("leaderboard", w, h);
   assert.match(board, /Сенде 0 ұпай/);
   assert.match(board, /Бірдей ұпай/);
+  w.rewards.push(
+    {
+      id: "sample",
+      student_id: "a",
+      source_type: "manual",
+      source_id: "jury-demo-1a-v1",
+      status: "approved",
+      points: 125,
+      feedback: "Демонстрациялық ұпай: нақты оқушының бағасы емес.",
+    },
+    {
+      id: "real",
+      student_id: "a",
+      source_type: "manual",
+      source_id: "teacher-entry",
+      status: "approved",
+      points: 5,
+      feedback: "Жарайсың, анық оқыдың!",
+    },
+  );
+  const awards = studentPage("awards", w, h);
+  assert.match(awards, /Үлгі ұпай/);
+  assert.doesNotMatch(awards, /Демонстрациялық ұпай:/);
+  assert.match(awards, /Жарайсың, анық оқыдың!/);
   Object.assign(studentState, {
     tab: "words",
     selected: [],
