@@ -1,3 +1,4 @@
+import { validStudentLogin } from "../src/services/account-validation.js";
 import WebSocket from "ws";
 import express from "express";
 import multer from "multer";
@@ -183,7 +184,7 @@ export function createApp(env = process.env) {
       !name.trim() ||
       !/[\p{L}\p{N}]/u.test(name) ||
       name.length > 120 ||
-      !/^s[a-z0-9_-]{3,30}$/.test(login || "") ||
+      !validStudentLogin(login) ||
       typeof password !== "string" ||
       password.length < 8 ||
       password.length > 128

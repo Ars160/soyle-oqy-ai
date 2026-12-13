@@ -331,3 +331,24 @@ test("custom task changes require creator and class ownership", async () => {
     ["task_overrides", "tasks"],
   );
 });
+
+test("student login edits validate the registration format and update the same auth identity", async () => {
+  const rows = { profiles: { role: "teacher" }, classes: { id }, class_members: { class_id: id } };
+  const edit = (login, scope = rows) => request({
+    method: "PATCH", path: "students", rows: scope, body: { name: "Student", login },
+  });
+  for (const value of ["", "sxx", "sABC", "s abc", "s" + "a".repeat(31), ["svalid"]]) {
+    const { status, mutations } = await edit(value);
+    assert.equal(status, 400);
+    assert.deepEqual(mutations, []);
+  }
+  const { status, mutations } = await edit("snew_login-2");
+  assert.equal(status, 200);
+  assert.deepEqual(mutations[0], { accountUpdated: true, userId: id,
+    values: { email: "snew_login-2@students.soyle.invalid", email_confirm: true } });
+  for (const scope of [{ ...rows, classes: null }, { ...rows, profiles: { role: "student" } }]) {
+    const denied = await edit("svalid", scope);
+    assert.equal(denied.status, 403);
+    assert.deepEqual(denied.mutations, []);
+  }
+});

@@ -14,7 +14,7 @@ import "./styles/refinements.css";
 import { measurementKey } from "./pages/monitor-controls.js";
 import { shellHeader } from "./pages/design.js";
 import { createViews, viewFilters } from "./pages/views.js";
-import { classroomFilters } from "./pages/classroom.js";
+import { bindStudentLoginEditor, classroomFilters } from "./pages/classroom.js";
 import { teacherState } from "./pages/teacher.js";
 import "./styles/teacher.css";
 import { friendlyError, feedbackMarkup } from "./services/feedback.js";
@@ -736,6 +736,8 @@ async function action(a) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 }
+bindStudentLoginEditor(app, api);
+
 app.addEventListener("click", async (e) => {
   const el = e.target.closest("[data-action]");
   if (!el) return;
@@ -982,6 +984,7 @@ app.addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target,
     data = Object.fromEntries(new FormData(form));
+  if (form.dataset.form === "student-edit" && form.dataset.loginState !== "ready") return;
   if (form.dataset.submitting === "true") return;
   const submit = form.querySelector('button[type="submit"],button:not([type])');
   if (!submit) return;
@@ -1145,6 +1148,8 @@ app.addEventListener("submit", async (e) => {
       return;
     }
     if (editing) {
+      if (editing === "students" && data.login === form.elements.login.defaultValue)
+        delete data.login;
       await api(`/${editing}/${encodeURIComponent(form.dataset.id)}`, {
         method: "PATCH",
         body: data,

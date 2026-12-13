@@ -1,6 +1,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 import { registerEntityDeletion } from "./entity-deletion.js";
 import {
+  validStudentLogin,
   validatePassword,
   validateName,
 } from "../src/services/account-validation.js";
@@ -32,8 +33,8 @@ export function registerManagement(app, admin) {
             uuid.test(req.params.id.slice(7))
           : uuid.test(req.params.id);
         if (!validId) fail(400, "Жазба идентификаторы дұрыс емес.");
-        await handler(req);
-        res.json({ ok: true });
+        const payload = await handler(req);
+        res.json(payload ?? { ok: true });
       } catch (error) {
         if (!error.status) console.error("Management:", error.code || "failed");
         res
@@ -70,7 +71,7 @@ export function registerManagement(app, admin) {
   };
   const ownedStudent = async (req) => {
     const member = result(
-      await req.db
+      await admin
         .from("class_members")
         .select("class_id")
         .eq("student_id", req.params.id)
@@ -260,20 +261,43 @@ export function registerManagement(app, admin) {
         .eq("id", old.id),
     );
   });
+  const requireTeacher = async (req) => {
+    const profile = result(await req.db.from("profiles").select("role").eq("id", req.user.id).maybeSingle());
+    if (profile?.role !== "teacher") fail(403, "Мұғалім аккаунты қажет.");
+  };
+  route("get", "/api/students/:id/login", async (req) => {
+    await requireTeacher(req);
+    await ownedStudent(req);
+    const { user } = result(await admin.auth.admin.getUserById(req.params.id));
+    if (!user.email?.endsWith("@students.soyle.invalid"))
+      fail(409, "Оқушы логинін жүктеу мүмкін болмады.");
+    return { login: user.email.split("@")[0] };
+  });
   route("patch", "/api/students/:id", async (req) => {
     await ownedStudent(req);
     const full_name = name(req.body.name, 120);
+    const attributes = {};
+    if (Object.hasOwn(req.body, "login")) {
+      await requireTeacher(req);
+      if (!validStudentLogin(req.body.login))
+        fail(400, "Логин s әрпінен басталып, 4–31 таңбадан тұруы керек.");
+      attributes.email = req.body.login + "@students.soyle.invalid";
+      attributes.email_confirm = true;
+    }
     if (req.body.password) {
       try {
         validatePassword(req.body.password);
       } catch (error) {
         fail(400, error.message);
       }
-      result(
-        await admin.auth.admin.updateUserById(req.params.id, {
-          password: req.body.password,
-        }),
-      );
+      attributes.password = req.body.password;
+    }
+    if (Object.keys(attributes).length) {
+      const response = await admin.auth.admin.updateUserById(req.params.id, attributes);
+      if (["email_exists", "user_already_exists", "23505"].includes(response.error?.code))
+        fail(409, "Бұл логин басқа аккаунтта қолданылған.");
+      if (response.error)
+        fail(502, "Аккаунтты жаңарту мүмкін болмады. Логинді тексеріп, қайта көріңіз.");
     }
     result(
       await admin

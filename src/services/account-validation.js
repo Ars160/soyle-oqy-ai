@@ -1,3 +1,7 @@
+export function validStudentLogin(value) {
+  return typeof value === "string" && /^s[a-z0-9_-]{3,30}$/.test(value);
+}
+
 export const PASSWORD_MIN = 8;
 export function validatePassword(value) {
   if (
