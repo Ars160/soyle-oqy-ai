@@ -240,6 +240,26 @@ vite.middlewares.use((req, res, next) => {
         ? { id: "teacher", role, full_name: "Айгүл Мұхамеджанқызы" }
         : students[0],
   };
+  if (process.argv.includes("--grades")) {
+    workspace.gradingReady = true;
+    workspace.assessmentReady = true;
+    workspace.measurements = sample.measurements.map((m, i) => ({
+      ...m,
+      measurement_basis: page === "analytics-legacy" ? "legacy" : "correct_60s",
+      teacher_grade: m.month === 5 ? 4 : null,
+    }));
+    if (page === "analytics-legacy")
+      workspace.legacy = [
+        {
+          class_id: "class",
+          payload: {
+            kind: "monitor_import",
+            source_kind: "demo",
+            school_year: 2025,
+          },
+        },
+      ];
+  }
   if (page === "audio-legacy")
     workspace.legacy = ["archive-a", "archive-b"].map((id) => ({
       id,
@@ -432,6 +452,16 @@ try {
     ["student", "results"],
   ]) {
     if (
+      process.argv.includes("--grades") &&
+      !(
+        role === "teacher" &&
+        ["analytics-class", "analytics-student", "analytics-legacy"].includes(
+          page,
+        )
+      )
+    )
+      continue;
+    if (
       process.argv.includes("--delete") &&
       !(role === "teacher" && ["class", "class-detail"].includes(page))
     )
@@ -541,6 +571,34 @@ try {
         sessionId,
       );
       const report = result.value || { error: "DOM report missing" };
+      if (process.argv.includes("--grades")) {
+        const gradeUi = await send(
+          "Runtime.evaluate",
+          {
+            expression: `(()=>{const select=document.querySelector('[data-measurement="grade"]');if(!select)return false;select.closest('details').open=true;select.scrollIntoView({block:'center',inline:'center'});const prior=select.value;select.value='5';select.dispatchEvent(new Event('input',{bubbles:true}));return {prior,changed:select.value,enabled:!select.disabled,pageOverflow:document.documentElement.scrollWidth>innerWidth};})()`,
+            returnByValue: true,
+          },
+          sessionId,
+        );
+        report.gradeEditor = gradeUi.result.value;
+        if (
+          !report.gradeEditor ||
+          report.gradeEditor.prior !== "4" ||
+          report.gradeEditor.changed !== "5" ||
+          !report.gradeEditor.enabled ||
+          report.gradeEditor.pageOverflow
+        )
+          throw new Error("Grade selector regression");
+        const screen = await send(
+          "Page.captureScreenshot",
+          { format: "png" },
+          sessionId,
+        );
+        await writeFile(
+          path.join(output, `grade-editor-${width}.png`),
+          Buffer.from(screen.data, "base64"),
+        );
+      }
       if (process.argv.includes("--delete")) {
         const ui = await send(
           "Runtime.evaluate",

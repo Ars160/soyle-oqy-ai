@@ -525,3 +525,13 @@ button.danger-button:focus-visible {
     width: 100%;
   }
 }
+.measurements-table select {
+  min-width: 105px;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 13px;
+  background: #fff;
+}
+.measurements-table tr > :last-child {
+  width: 135px;
+}

@@ -34,6 +34,7 @@ import {
 import { supabase, check, api } from "./services/supabase.js";
 import { restoreSession } from "./services/session-startup.js";
 import { confirmEntityDeletion } from "./pages/delete-dialog.js";
+import { selectImportedScope } from "./services/monitor-grades.js";
 import {
   loadWorkspace,
   saveSubmission,
@@ -280,6 +281,7 @@ async function action(a) {
     if (kind === "analytics") {
       teacherState.classId = id;
       teacherState.studentId = "";
+      selectImportedScope(workspace, teacherState, id);
       page = "analytics";
     }
     if (kind === "minute") {
@@ -300,6 +302,7 @@ async function action(a) {
       teacherState.studentId = id;
       teacherState.classId =
         workspace.members.find((m) => m.student_id === id)?.class_id || "";
+      selectImportedScope(workspace, teacherState, teacherState.classId);
       page = "analytics";
     }
     if (["class-archive", "student-archive"].includes(kind)) {
@@ -815,9 +818,9 @@ app.addEventListener("input", (e) => {
       (r) =>
         r.student_id === studentId &&
         r.school_year === year &&
-        r.month === Number(month) &&
+        r.month === (month === "grade" ? 5 : Number(month)) &&
         (r.measurement_basis || "legacy") === (form.dataset.basis || "legacy"),
-    )?.wpm ?? null;
+    )?.[month === "grade" ? "teacher_grade" : "wpm"] ?? null;
   if ((raw === "" && saved === null) || (raw !== "" && Number(raw) === saved))
     delete featureState.measurementDraft[key];
   else featureState.measurementDraft[key] = raw;
@@ -871,7 +874,10 @@ app.addEventListener("change", async (e) => {
       const key = e.target.dataset.teacherFilter;
       teacherState[key] =
         key === "year" ? Number(e.target.value) : e.target.value;
-      if (key === "classId") teacherState.studentId = "";
+      if (key === "classId") {
+        teacherState.studentId = "";
+        selectImportedScope(workspace, teacherState, teacherState.classId);
+      }
       featureState.year = teacherState.year;
       render();
       return;

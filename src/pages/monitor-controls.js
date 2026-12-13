@@ -1,6 +1,7 @@
 import { icon } from "./design.js";
 import { MONTHS, MONTH_LABELS, readingGrade } from "../services/learning.js";
 import { approvedMonthlyReading } from "../services/monthly-reading.js";
+import { finalMayGrade } from "../services/monitor-grades.js";
 export const measurementKey = (
   classId,
   year,
@@ -69,7 +70,23 @@ export function measurementEditor(
     ? "Сақталмаған өзгерістер бар."
     : state.demo
       ? "Мысал көрсеткіштер базаға сақталмайды."
-      : "Өлшеулерді енгізген соң, сақтауды басыңыз.";
-  const table = `<div class="table-scroll measurements-scroll" role="region" aria-label="Айлық оқу көрсеткіштері" tabindex="0"><table id="monitorTable" class="measurements-table"><thead><tr><th scope="col">Оқушы</th>${MONTH_LABELS.map((m) => `<th scope="col">${m}</th>`).join("")}<th scope="col">Өсу</th><th scope="col">Мамыр бағасы</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.name)}</th>${r.values.map((n, i) => `<td>${editable ? `<input data-measurement="${MONTHS[i]}" type="number" inputmode="numeric" aria-label="${esc(r.name)}: ${MONTH_LABELS[i]}, ${unit}" ${r.automatic?.[i] ? `data-measurement-name="${r.id}:${MONTHS[i]}" title="Мұғалім тексерген толық 60 секундтық жұмыстан алынды. Өзгертсеңіз, қолмен енгізілген мән сақталады."` : `name="${r.id}:${MONTHS[i]}"`} min="0" max="300" step="1" placeholder="—" value="${n ?? ""}">` : (n ?? "—")}</td>`).join("")}<td class="numeric-cell">${r.values[0] !== null && r.values[7] !== null ? r.values[7] - r.values[0] : "—"}</td><td class="numeric-cell">${state.measurementBasis === "correct_60s" ? (readingGrade(r.values[7], 5, classroom.grade) ?? "—") : "—"}</td></tr>`).join("")}</tbody></table></div>`;
-  return `<section class="measurement-section"><div class="measurement-heading"><div><h3>Оқушылардың оқу көрсеткіштері</h3><p>${rows.length} оқушы · ${state.year}–${state.year + 1} оқу жылы</p></div><span class="measurement-unit">${state.measurementBasis === "correct_60s" ? "60 секундта дұрыс оқылған сөз" : "Бұрынғы көрсеткіш (негізі белгісіз)"}</span></div>${rows.length ? `<p class="table-scroll-hint">${icon("arrow")}<span>Қалған айларды көру үшін кестені көлденең жылжытыңыз.</span></p>` : '<div class="empty-state"><p>Бұл сыныпта оқушы жоқ.</p></div>'}<form data-form="measurements" data-class="${classroom.id}" data-year="${state.year}" data-basis="${state.measurementBasis || "legacy"}">${table}${editable && rows.length ? `<div class="monitor-savebar"><p class="save-state ${dirty ? "is-dirty" : ""}" role="status">${icon(dirty ? "clock" : "check")}<span>${hint}</span></p><button type="submit" class="measurement-save">${icon("check")}<span>Нақты деректерді сақтау</span></button></div>` : ""}</form><footer class="monitor-exportbar"><div><strong>Есепті жүктеу</strong><p>${state.demo ? "Файлда мысал деректер екені белгіленеді." : "Кестені жүктеңіз немесе PDF ретінде сақтаңыз."}</p></div><div class="report-actions">${button(icon("grid") + "<span>Excel (CSV)</span>", "feature:monitor-csv", "outline report-button")}${button(icon("book") + "<span>PDF / басып шығару</span>", "feature:print", "outline report-button")}</div></footer></section>`;
+      : "Айлық көрсеткіш пен бағаны өзгертіп, сақтауды басыңыз.";
+  const gradeCell = (r) => {
+    const suggested =
+      state.measurementBasis === "correct_60s" || state.importedSource
+        ? readingGrade(r.values[7], 5, classroom.grade)
+        : null;
+    if (!editable || !state.gradingReady)
+      return (
+        finalMayGrade(
+          r,
+          classroom,
+          state.measurementBasis,
+          state.importedSource,
+        ) ?? "—"
+      );
+    return `<select data-calculated="${suggested ?? ""}" data-measurement="grade" name="${r.id}:grade" aria-label="${esc(r.name)}: мамыр бағасы"><option value="" ${r.teacherGrade == null ? "selected" : ""}>${suggested == null ? "Баға қойылмаған" : "Авто: " + suggested}</option>${[2, 3, 4, 5].map((g) => `<option value="${g}" ${r.teacherGrade === g ? "selected" : ""}>${g}</option>`).join("")}</select>`;
+  };
+  const table = `<div class="table-scroll measurements-scroll" role="region" aria-label="Айлық оқу көрсеткіштері" tabindex="0"><table id="monitorTable" class="measurements-table"><thead><tr><th scope="col">Оқушы</th>${MONTH_LABELS.map((m) => `<th scope="col">${m}</th>`).join("")}<th scope="col">Өсу</th><th scope="col">Мамыр бағасы</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.name)}</th>${r.values.map((n, i) => `<td>${editable ? `<input data-measurement="${MONTHS[i]}" type="number" inputmode="numeric" aria-label="${esc(r.name)}: ${MONTH_LABELS[i]}, ${unit}" ${r.automatic?.[i] ? `data-measurement-name="${r.id}:${MONTHS[i]}" title="Мұғалім тексерген толық 60 секундтық жұмыстан алынды. Өзгертсеңіз, қолмен енгізілген мән сақталады."` : `name="${r.id}:${MONTHS[i]}"`} min="0" max="300" step="1" placeholder="—" value="${n ?? ""}">` : (n ?? "—")}</td>`).join("")}<td class="numeric-cell">${r.values[0] !== null && r.values[7] !== null ? r.values[7] - r.values[0] : "—"}</td><td class="numeric-cell">${gradeCell(r)}</td></tr>`).join("")}</tbody></table></div>`;
+  return `<section class="measurement-section"><div class="measurement-heading"><div><h3>Оқушылардың оқу көрсеткіштері</h3><p>${rows.length} оқушы · ${state.year}–${state.year + 1} оқу жылы</p></div><span class="measurement-unit">${state.measurementBasis === "correct_60s" ? "60 секундта дұрыс оқылған сөз" : "Бұрынғы көрсеткіш (негізі белгісіз)"}</span></div>${rows.length ? `<p class="table-scroll-hint">${icon("arrow")}<span>Қалған айларды көру үшін кестені көлденең жылжытыңыз.</span></p>` : '<div class="empty-state"><p>Бұл сыныпта оқушы жоқ.</p></div>'}<form data-form="measurements" data-class="${classroom.id}" data-year="${state.year}" data-basis="${state.measurementBasis || "legacy"}" data-source="${state.importedSource ? "legacy-demo" : "manual"}">${table}${editable && rows.length ? `<div class="monitor-savebar"><p class="save-state ${dirty ? "is-dirty" : ""}" role="status">${icon(dirty ? "clock" : "check")}<span>${hint}</span></p><button type="submit" class="measurement-save">${icon("check")}<span>Өзгерістерді сақтау</span></button></div>` : ""}</form><footer class="monitor-exportbar"><div><strong>Есепті жүктеу</strong><p>${state.demo || state.importedSource ? "Файлда мысал деректер екені белгіленеді." : "Кестені жүктеңіз немесе PDF ретінде сақтаңыз."}</p></div><div class="report-actions">${button(icon("grid") + "<span>Excel (CSV)</span>", "feature:monitor-csv", "outline report-button")}${button(icon("book") + "<span>PDF / басып шығару</span>", "feature:print", "outline report-button")}</div></footer></section>`;
 }

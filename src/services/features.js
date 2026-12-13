@@ -1,5 +1,7 @@
 import { supabase as db, check } from "./supabase.js";
 import { featureState } from "../pages/features.js";
+import { validateMonthlyGrade } from "./monitor-grades.js";
+import { measurementValue } from "../pages/monitor-controls.js";
 import { MONTHS, parseLegacy } from "./learning.js";
 export async function loadFeatures() {
   const tables = [
@@ -32,6 +34,16 @@ export async function loadFeatures() {
   )
     check(basisCheck);
   const assessmentReady = !basisCheck.error;
+  const gradeCheck = await db
+    .from("reading_measurements")
+    .select("teacher_grade")
+    .limit(0);
+  if (
+    gradeCheck.error &&
+    !["42703", "PGRST204", "PGRST205"].includes(gradeCheck.error.code)
+  )
+    check(gradeCheck);
+  const gradingReady = !gradeCheck.error;
   await Promise.all(
     overrides.map(async (o) => {
       if (!o.image_path) return;
@@ -45,6 +57,7 @@ export async function loadFeatures() {
   return {
     featuresReady: true,
     assessmentReady,
+    gradingReady,
     exercises,
     measurements,
     overrides,
@@ -146,7 +159,15 @@ export async function featureAction(action, w) {
         ? "Өлшем: толық 60 секундта дұрыс оқылған сөз саны"
         : "Өлшем: бұрынғы көрсеткіш, есептеу негізі белгісіз";
     const rows = [...(table?.rows || [])].map((r) =>
-      [...r.cells].map((c) => c.querySelector("input")?.value ?? c.textContent),
+      [...r.cells].map((c) => {
+        const select = c.querySelector("select");
+        return (
+          c.querySelector("input")?.value ??
+          (select
+            ? select.value || select.dataset.calculated || ""
+            : c.textContent)
+        );
+      }),
     );
     const quote = (v) =>
       '"' +
@@ -156,7 +177,10 @@ export async function featureAction(action, w) {
     download(
       "reading-monitor.csv",
       "\ufeff" +
-        (featureState.demo ? "ДЕМОНСТРАЦИЯ" : "Нақты деректер") +
+        (featureState.demo ||
+        table?.closest("form")?.dataset.source === "legacy-demo"
+          ? "ДЕМОНСТРАЦИЯ / ескі сайттан көшірілген мысал"
+          : "Нақты деректер") +
         "\r\n" +
         quote(basisLabel) +
         "\r\n" +
@@ -234,9 +258,42 @@ export async function featureForm(form, data, w) {
       rows = [];
     if (!Number.isInteger(year) || year < 2020 || year > 2100)
       throw new Error("Оқу жылы 2020–2100 аралығындағы бүтін сан болуы керек.");
-    for (const member of roster)
+    for (const member of roster) {
+      const gradeRaw = data[member.student_id + ":grade"];
+      const grade =
+        w.gradingReady && gradeRaw !== undefined
+          ? validateMonthlyGrade(gradeRaw)
+          : undefined;
+      if (grade != null && data[member.student_id + ":5"] === "")
+        throw new Error(
+          "Мамыр бағасын сақтау үшін мамыр көрсеткішін енгізіңіз немесе бағаны тазалаңыз.",
+        );
       for (const month of MONTHS) {
-        const value = data[member.student_id + ":" + month];
+        let value = data[member.student_id + ":" + month];
+        if (value === undefined && month === 5 && grade !== undefined) {
+          const previous =
+            w.measurements.find(
+              (r) =>
+                r.student_id === member.student_id &&
+                r.school_year === year &&
+                r.month === 5 &&
+                (r.measurement_basis || "legacy") === basis,
+            )?.teacher_grade ?? null;
+          if (grade !== previous) {
+            value =
+              measurementValue(
+                w,
+                { year, measurementBasis: basis, measurementDraft: {} },
+                { id: cid },
+                member.student_id,
+                5,
+              ) ?? "";
+            if (value === "")
+              throw new Error(
+                "Мамыр бағасын сақтау үшін алдымен мамыр көрсеткішін енгізіңіз.",
+              );
+          }
+        }
         if (value === undefined) continue;
         if (value !== "") {
           const n = Number(value);
@@ -251,10 +308,25 @@ export async function featureForm(form, data, w) {
             month,
             wpm: n,
             ...(w.assessmentReady ? { measurement_basis: basis } : {}),
+            ...(w.gradingReady && month === 5
+              ? {
+                  teacher_grade:
+                    grade === undefined
+                      ? (w.measurements.find(
+                          (r) =>
+                            r.student_id === member.student_id &&
+                            r.school_year === year &&
+                            r.month === 5 &&
+                            (r.measurement_basis || "legacy") === basis,
+                        )?.teacher_grade ?? null)
+                      : grade,
+                }
+              : {}),
             updated_at: new Date().toISOString(),
           });
         }
       }
+    }
     if (rows.length)
       check(
         await db.from("reading_measurements").upsert(rows, {

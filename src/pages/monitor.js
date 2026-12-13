@@ -1,3 +1,4 @@
+import { monthlyTeacherGrade } from "../services/monitor-grades.js";
 import { MONTHS, MONTH_LABELS, readingGrade } from "../services/learning.js";
 import {
   monitorFilters,
@@ -84,6 +85,7 @@ export function monitorView(w, s, { esc, button, metric }) {
   const rows = roster.map((p, i) => ({
     id: p.id,
     name: s.anonymous ? "Оқушы " + String(i + 1).padStart(2, "0") : p.full_name,
+    teacherGrade: monthlyTeacherGrade(w, s, c, p.id),
     values: MONTHS.map((month, j) =>
       s.demo
         ? 35 + ((i * 7) % 30) + j * (4 + (i % 4))
@@ -102,5 +104,5 @@ export function monitorView(w, s, { esc, button, metric }) {
     selected >= 0 && selected < 8
       ? `${MONTH_LABELS[selected]}: ${v[selected] === null ? "Өлшеу дерегі жоқ" : v[selected] + " сөз/мин" + (c.grade === 4 ? " · Баға: " + readingGrade(v[selected], MONTHS[selected], 4) : "")}`
       : "Диаграммадағы нүктені басып, айлық нәтижені қараңыз.";
-  return `<section class="reading-monitor"><h2>📈 Оқу жылдамдығының мониторингі · ${esc(c.name)} · ${s.year}–${s.year + 1}</h2>${monitorFilters(w, s, c, rows, row, esc)}<p class="muted">${s.demo ? "ДЕМОНСТРАЦИЯ: құрастырылған көрсеткіштер, базаға сақталмайды." : "Нақты өлшеу деректері. Бос айлар графикте толтырылмайды."}</p>${overview}${c.grade === 4 ? normTable() : '<p class="muted">Бастапқы прототипте 1–3 сыныпқа баға нормалары берілмеген.</p>'}<h3>${esc(row?.name || "Оқушы")} · жеке даму картасы</h3>${readingChart(v, { esc, title: "Жеке оқу жылдамдығы", interactive: true, selected })}<p class="month-detail" role="status">${esc(detail)}</p><h3>📊 Сыныптың жалпы көрсеткіштері · қазан–мамыр</h3>${readingChart(avg, { esc, title: "Сыныптың орташа оқу жылдамдығы" })}${measurementEditor(rows, c, s, teacher, { esc, button })}</section>`;
+  return `<section class="reading-monitor"><h2>📈 Оқу жылдамдығының мониторингі · ${esc(c.name)} · ${s.year}–${s.year + 1}</h2>${monitorFilters(w, s, c, rows, row, esc)}<p class="muted">${s.demo ? "ДЕМОНСТРАЦИЯ: құрастырылған көрсеткіштер, базаға сақталмайды." : "Нақты өлшеу деректері. Бос айлар графикте толтырылмайды."}</p>${overview}${c.grade === 4 ? normTable() : '<p class="muted">Бастапқы прототипте 1–3 сыныпқа баға нормалары берілмеген.</p>'}<h3>${esc(row?.name || "Оқушы")} · жеке даму картасы</h3>${readingChart(v, { esc, title: "Жеке оқу жылдамдығы", interactive: true, selected })}<p class="month-detail" role="status">${esc(detail)}</p><h3>📊 Сыныптың жалпы көрсеткіштері · қазан–мамыр</h3>${readingChart(avg, { esc, title: "Сыныптың орташа оқу жылдамдығы" })}${measurementEditor(rows, c, { ...s, gradingReady: w.gradingReady }, teacher, { esc, button })}</section>`;
 }
