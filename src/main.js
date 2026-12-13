@@ -33,6 +33,7 @@ import {
 } from "./services/student-model.js";
 import { supabase, check, api } from "./services/supabase.js";
 import { restoreSession } from "./services/session-startup.js";
+import { confirmEntityDeletion } from "./pages/delete-dialog.js";
 import {
   loadWorkspace,
   saveSubmission,
@@ -346,7 +347,14 @@ async function action(a) {
       vocab: "vocabulary",
       task: "tasks",
     };
-    if (
+    let deletionBody;
+    if (kind === "class" || kind === "student") {
+      if (!teacher()) throw new Error("Бұл әрекет тек мұғалімге арналған.");
+      const preview = await api("/deletions/preview", { body: { kind, id } });
+      const confirmation = await confirmEntityDeletion(preview);
+      if (confirmation === null) return;
+      deletionBody = { confirmation, fingerprint: preview.fingerprint };
+    } else if (
       !window.confirm(
         "Жазбаны жоясыз ба? Бұл әрекетті кері қайтару мүмкін емес.",
       )
@@ -354,10 +362,23 @@ async function action(a) {
       return;
     await api(`/${routes[kind]}/${encodeURIComponent(id)}`, {
       method: "DELETE",
+      body: deletionBody,
     });
     if (kind === "task") {
       clearRecording();
       page = "tasks";
+    }
+    if (kind === "class" || kind === "student") {
+      backHistory.length = 0;
+      lastView = null;
+      page = "class";
+      if (kind === "class") {
+        classroomFilters.classId = "";
+        teacherState.classId = "";
+      }
+      teacherState.studentId = "";
+      selectedStudent = "";
+      classroomFilters.query = "";
     }
     notice = "Жазба жойылды.";
     await refresh();
@@ -1376,16 +1397,33 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 async function boot() {
-  if (!supabase) { render(); return; }
+  if (!supabase) {
+    render();
+    return;
+  }
   // A sleeping API host must not delay restoring the Supabase session.
   void fetch("/api/health", { signal: AbortSignal.timeout(10000) })
     .then((r) => r.json())
-    .then((health) => { aiConfigured = !!health.aiConfigured; })
+    .then((health) => {
+      aiConfigured = !!health.aiConfigured;
+    })
     .catch(() => {});
   await restoreSession(loadWorkspace, {
-    loading() { sessionPhase = "loading"; error = ""; render(); },
-    ready(value) { workspace = value; sessionPhase = "ready"; render(); },
-    failed(e) { error = friendlyError(e); sessionPhase = "error"; render(); },
+    loading() {
+      sessionPhase = "loading";
+      error = "";
+      render();
+    },
+    ready(value) {
+      workspace = value;
+      sessionPhase = "ready";
+      render();
+    },
+    failed(e) {
+      error = friendlyError(e);
+      sessionPhase = "error";
+      render();
+    },
   });
 }
 boot();

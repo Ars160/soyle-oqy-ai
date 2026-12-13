@@ -115,6 +115,14 @@ test("restored sections and review rubric render for teacher and student", async
     classroomFilters.classId = w.classes[0].id;
     assert.match(view("class").content(), /data-form="class-edit"/);
     assert.match(view("class").content(), /data-form="student-edit"/);
+    assert.match(view("class").content(), /data-action="class-delete:class"/);
+    assert.match(
+      view("class").content(),
+      /data-action="student-delete:student"/,
+    );
+    classroomFilters.classId = "";
+    assert.match(view("class").content(), /data-action="class-delete:class"/);
+    classroomFilters.classId = w.classes[0].id;
     classroomFilters.query = "not a student";
     assert.doesNotMatch(view("class").content(), /data-form="student-edit"/);
     assert.match(view("class").content(), /0 оқушы/);

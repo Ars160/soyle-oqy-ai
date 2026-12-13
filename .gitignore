@@ -11,3 +11,6 @@ dist/
 
 .local-teacher.json
 .qa/
+output/
+tmp/
+.chart-data-*/

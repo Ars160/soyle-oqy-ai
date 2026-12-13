@@ -172,17 +172,6 @@ test("management renames owned class but protects grade of used class", async ()
   assert.equal(blocked.status, 409);
   assert.deepEqual(blocked.mutations, []);
 });
-test("management prevents deleting classes and students with learning history", async () => {
-  const rows = { classes: { id, grade: 4 }, class_members: { class_id: id } };
-  for (const [path, counts] of [
-    ["classes", { class_members: 1 }],
-    ["students", { reading_measurements: 1 }],
-  ]) {
-    const r = await request({ method: "DELETE", path, rows, counts });
-    assert.equal(r.status, 409);
-    assert.deepEqual(r.mutations, []);
-  }
-});
 test("management only permits teacher-owned vocabulary operations", async () => {
   const r = await request({
     method: "DELETE",
@@ -192,15 +181,8 @@ test("management only permits teacher-owned vocabulary operations", async () => 
   assert.equal(r.status, 403);
   assert.deepEqual(r.mutations, []);
 });
-test("management deletes an empty owned class and an unused student", async () => {
-  const rows = { classes: { id, grade: 4 }, class_members: { class_id: id } };
-  const classroom = await request({ method: "DELETE", path: "classes", rows });
-  assert.equal(classroom.status, 200);
-  assert.deepEqual(classroom.mutations, [{ table: "classes", delete: true }]);
-  const student = await request({ method: "DELETE", path: "students", rows });
-  assert.equal(student.status, 200);
-  assert.deepEqual(student.mutations, [{ accountDeleted: true, userId: id }]);
-});
+// Full deletion authorization, confirmation and history cleanup are covered in
+// entity-deletion.test.js and deletion-database.test.js.
 test("student edit trims name and only resets password when requested", async () => {
   const rows = { classes: { id, grade: 4 }, class_members: { class_id: id } };
   const renamed = await request({

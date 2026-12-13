@@ -1,4 +1,5 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { registerEntityDeletion } from "./entity-deletion.js";
 import {
   validatePassword,
   validateName,
@@ -20,6 +21,7 @@ function name(value, max) {
   }
 }
 export function registerManagement(app, admin) {
+  registerEntityDeletion(app, admin);
   const route = (method, path, handler) =>
     app[method](path, async (req, res) => {
       try {
@@ -106,11 +108,9 @@ export function registerManagement(app, admin) {
   app.get("/api/students/unassigned", async (req, res) => {
     try {
       if (!admin)
-        return res
-          .status(503)
-          .json({
-            error: "Сыныпсыз оқушыларды ашу үшін серверді баптау қажет.",
-          });
+        return res.status(503).json({
+          error: "Сыныпсыз оқушыларды ашу үшін серверді баптау қажет.",
+        });
       const self = result(
         await req.db
           .from("profiles")
@@ -140,11 +140,9 @@ export function registerManagement(app, admin) {
       res.json({ profiles: unassigned });
     } catch (error) {
       console.error("Unassigned students:", error.code || error.name);
-      res
-        .status(502)
-        .json({
-          error: "Сыныпсыз оқушыларды жүктеу мүмкін болмады. Қайта көріңіз.",
-        });
+      res.status(502).json({
+        error: "Сыныпсыз оқушыларды жүктеу мүмкін болмады. Қайта көріңіз.",
+      });
     }
   });
   route("patch", "/api/students/:id/assign", async (req) => {
@@ -262,24 +260,6 @@ export function registerManagement(app, admin) {
         .eq("id", old.id),
     );
   });
-  route("delete", "/api/classes/:id", async (req) => {
-    await ownedClass(req, req.params.id);
-    for (const table of [
-      "class_members",
-      "tasks",
-      "submissions",
-      "exercises",
-      "reading_measurements",
-      "task_overrides",
-      "legacy_records",
-    ])
-      if (await hasRows(table, "class_id", req.params.id))
-        fail(
-          409,
-          "Сыныпта оқушылар немесе оқу деректері бар. Тек бос сыныпты жоюға болады.",
-        );
-    result(await admin.from("classes").delete().eq("id", req.params.id));
-  });
   route("patch", "/api/students/:id", async (req) => {
     await ownedStudent(req);
     const full_name = name(req.body.name, 120);
@@ -302,22 +282,6 @@ export function registerManagement(app, admin) {
         .eq("id", req.params.id)
         .eq("role", "student"),
     );
-  });
-  route("delete", "/api/students/:id", async (req) => {
-    await ownedStudent(req);
-    for (const table of [
-      "submissions",
-      "vocabulary",
-      "exercises",
-      "reading_measurements",
-      "legacy_records",
-    ])
-      if (await hasRows(table, "student_id", req.params.id))
-        fail(
-          409,
-          "Оқушының оқу тарихы бар. Нәтижелерді сақтау үшін бұл аккаунт жойылмайды.",
-        );
-    result(await admin.auth.admin.deleteUser(req.params.id));
   });
   const ownedWord = async (req) => {
     const word = result(

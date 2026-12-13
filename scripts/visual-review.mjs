@@ -431,6 +431,11 @@ try {
     ["student", "reading-result:sub0-0"],
     ["student", "results"],
   ]) {
+    if (
+      process.argv.includes("--delete") &&
+      !(role === "teacher" && ["class", "class-detail"].includes(page))
+    )
+      continue;
     if (process.argv.includes("--audio-standard") && !page.startsWith("audio-"))
       continue;
     if (!process.argv.includes("--audio-standard") && page.startsWith("audio-"))
@@ -536,6 +541,79 @@ try {
         sessionId,
       );
       const report = result.value || { error: "DOM report missing" };
+      if (process.argv.includes("--delete")) {
+        const ui = await send(
+          "Runtime.evaluate",
+          {
+            expression: `(async()=>{
+          const {confirmEntityDeletion}=await import('/src/pages/delete-dialog.js');
+          const preview={kind:'class',label:'1 А · Демо',counts:{students:8,works:24,words:48,measurements:88}};
+          window.qaDeletePromise=confirmEntityDeletion(preview);
+          const d=document.querySelector('.delete-dialog');
+          const initial=d.querySelector('[type=submit]').disabled;
+          d.querySelector('[data-delete-cancel]').click();
+          const cancelled=await window.qaDeletePromise===null;
+          window.qaDeletePromise=confirmEntityDeletion(preview);
+          const dialog=document.querySelector('.delete-dialog'),input=dialog.querySelector('input');
+          input.value='wrong';input.dispatchEvent(new Event('input',{bubbles:true}));
+          const wrongDisabled=dialog.querySelector('[type=submit]').disabled;
+          return {initial,cancelled,wrongDisabled,withinViewport:dialog.getBoundingClientRect().right<=innerWidth};
+        })()`,
+            awaitPromise: true,
+            returnByValue: true,
+          },
+          sessionId,
+        );
+        report.deletionDialog = ui.result.value;
+        if (
+          !report.deletionDialog ||
+          Object.values(report.deletionDialog).some((v) => v !== true)
+        )
+          throw new Error("Deletion dialog regression");
+        const modal = await send(
+          "Page.captureScreenshot",
+          { format: "png" },
+          sessionId,
+        );
+        await writeFile(
+          path.join(output, `delete-dialog-${width}.png`),
+          Buffer.from(modal.data, "base64"),
+        );
+        const confirmed = await send(
+          "Runtime.evaluate",
+          {
+            expression: `(async()=>{const d=document.querySelector('.delete-dialog'),input=d.querySelector('input');input.value='1 А · Демо';input.dispatchEvent(new Event('input',{bubbles:true}));if(d.querySelector('[type=submit]').disabled)return false;d.querySelector('form').requestSubmit();return await window.qaDeletePromise==='1 А · Демо';})()`,
+            awaitPromise: true,
+            returnByValue: true,
+          },
+          sessionId,
+        );
+        if (confirmed.result.value !== true)
+          throw new Error("Typed deletion confirmation failed");
+        if (page === "class-detail") {
+          await send(
+            "Runtime.evaluate",
+            {
+              expression: `document.querySelector('[data-action^="student-delete:"]').scrollIntoView({block:'center'})`,
+            },
+            sessionId,
+          );
+          const roster = await send(
+            "Page.captureScreenshot",
+            { format: "png" },
+            sessionId,
+          );
+          await writeFile(
+            path.join(output, `student-delete-${width}.png`),
+            Buffer.from(roster.data, "base64"),
+          );
+          await send(
+            "Runtime.evaluate",
+            { expression: "window.scrollTo(0,0)" },
+            sessionId,
+          );
+        }
+      }
       if (process.argv.includes("--hover")) {
         await send("DOM.enable", {}, sessionId);
         await send("CSS.enable", {}, sessionId);
