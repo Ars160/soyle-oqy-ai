@@ -71,7 +71,7 @@ export function navigation(w, page, esc, menuOpen = false) {
           : !teacher && page.startsWith("reading-result:")
             ? "home"
             : teacher &&
-                ["add", "minute", "minute-task", "library", "task"].includes(
+                ["add", "reading", "minute", "minute-task", "library", "task"].includes(
                   page,
                 )
               ? "tasks"
@@ -120,7 +120,7 @@ export function shellHeader(w, page, esc) {
         (l) => l[0] === activeSection(page),
       )?.[1] ||
       {
-        reading: "Мәтінді оқимын",
+        reading: teacher ? "Мәнерлеп оқу" : "Мәтінді оқимын",
         speaking: "Сурет бойынша сөйлеймін",
         minute: "1 минуттық оқу",
         "minute-task": "1 минуттық оқу",

@@ -49,6 +49,7 @@ export function taskNavigation(page) {
   return `<nav class="teacher-tabs" aria-label="Тапсырмалар бөлімдері">${[
     ["tasks", "Барлық тапсырма", "book"],
     ["add", "Тапсырма қосу", "plus"],
+    ["reading", "Мәнерлеп оқу", "book"],
     ["minute", "1 минуттық оқу", "clock"],
     ["library", "Суреттер", "image"],
   ]

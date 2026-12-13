@@ -86,6 +86,28 @@ test("restored sections and review rubric render for teacher and student", async
       if (page !== "home") assert.match(html, /data-action="ui:back"/, page);
       else assert.doesNotMatch(html, /data-action="ui:back"/);
     }
+    assert.match(view("tasks").content(), /data-action="page:reading"[^>]*>.*?Мәнерлеп оқу/);
+    const originalTask = w.tasks[0];
+    w.tasks.push(
+      { ...originalTask, id: "MIN-01", title: "Timed" },
+      { ...originalTask, id: "PIC-01", title: "Picture", kind: "speak" },
+      { ...originalTask, id: "CUSTOM-01", title: "Class reading", class_id: "class" },
+    );
+    viewFilters.taskKind = "minute";
+    const reading = view("reading").content();
+    assert.match(reading, /2 тапсырма/);
+    assert.match(reading, /data-action="task:G4-01"/);
+    assert.match(reading, /data-action="task:CUSTOM-01"/);
+    assert.doesNotMatch(reading, /Timed|Picture/);
+    viewFilters.taskClass = "class";
+    viewFilters.taskQuery = "Class reading";
+    assert.match(view("reading").content(), /1 тапсырма/);
+    viewFilters.taskGrade = "3";
+    assert.match(view("reading").content(), /0 тапсырма/);
+    Object.assign(viewFilters, { taskClass: "", taskQuery: "", taskGrade: "" });
+    assert.match(view("tasks").content(), /Timed/);
+    viewFilters.taskKind = "";
+    w.tasks.splice(1);
     assert.match(view("home").nav(), /page:tasks/);
     assert.doesNotMatch(view("home").nav(), /page:transfer/);
     assert.match(view("profile").content(), /page:showcase/);

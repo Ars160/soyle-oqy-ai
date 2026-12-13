@@ -241,6 +241,8 @@ export function createViews(
     return classroomView(workspace, { esc, field, button, name });
   }
   function tasksPage() {
+    const expressiveReading = teacher() && page === "reading";
+    const taskKind = expressiveReading ? "read" : viewFilters.taskKind;
     const grades = new Set(workspace.classes.map((c) => c.grade));
     const tasks = workspace.tasks.filter(
       (t) =>
@@ -250,16 +252,16 @@ export function createViews(
         (page !== "speaking" || t.kind === "speak") &&
         (!viewFilters.taskGrade || t.grade === Number(viewFilters.taskGrade)) &&
         (!viewFilters.taskClass || t.class_id === viewFilters.taskClass) &&
-        (!viewFilters.taskKind ||
-          (viewFilters.taskKind === "minute"
+        (!taskKind ||
+          (taskKind === "minute"
             ? t.id.startsWith("MIN-")
-            : !t.id.startsWith("MIN-") && t.kind === viewFilters.taskKind)) &&
+            : !t.id.startsWith("MIN-") && t.kind === taskKind)) &&
         (!viewFilters.taskQuery ||
           `${t.title} ${t.content}`
             .toLocaleLowerCase("kk")
             .includes(viewFilters.taskQuery.trim().toLocaleLowerCase("kk"))),
     );
-    return `<div class="page-intro"><div><span class="eyebrow">ӨЗІҢЕ ҰНАҒАНЫН ТАҢДА</span><h1>${teacher() ? "Тапсырмалар" : page === "reading" ? "Мәтінді оқимын" : page === "speaking" ? "Сурет бойынша сөйлеймін" : "Менің тапсырмаларым"}</h1><p>${teacher() ? "Түрін таңдап, тапсырманы ашыңыз немесе жаңасын қосыңыз." : page === "speaking" ? "Суретке қарап, өз ойыңды әңгімеле." : "Мәтінді асықпай, әр сөзді анық оқы."}</p></div><span class="class-pill">${tasks.length} тапсырма</span></div><section class="card"><div class="grid"><label>Тапсырманы іздеу<input type="search" data-view-filter="taskQuery" value="${esc(viewFilters.taskQuery)}" placeholder="Тақырып немесе мәтін"></label>${filterSelect(
+    return `<div class="page-intro"><div><span class="eyebrow">ӨЗІҢЕ ҰНАҒАНЫН ТАҢДА</span><h1>${expressiveReading ? "Мәнерлеп оқу" : teacher() ? "Тапсырмалар" : page === "reading" ? "Мәтінді оқимын" : page === "speaking" ? "Сурет бойынша сөйлеймін" : "Менің тапсырмаларым"}</h1><p>${teacher() ? "Түрін таңдап, тапсырманы ашыңыз немесе жаңасын қосыңыз." : page === "speaking" ? "Суретке қарап, өз ойыңды әңгімеле." : "Мәтінді асықпай, әр сөзді анық оқы."}</p></div><span class="class-pill">${tasks.length} тапсырма</span></div><section class="card"><div class="grid"><label>Тапсырманы іздеу<input type="search" data-view-filter="taskQuery" value="${esc(viewFilters.taskQuery)}" placeholder="Тақырып немесе мәтін"></label>${filterSelect(
       "taskGrade",
       "Сынып деңгейі",
       [...new Set(teacher() ? workspace.tasks.map((t) => t.grade) : grades)]
