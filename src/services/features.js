@@ -157,7 +157,7 @@ export async function featureAction(action, w) {
     const basisLabel =
       table?.closest("form")?.dataset.basis === "correct_60s"
         ? "Өлшем: толық 60 секундта дұрыс оқылған сөз саны"
-        : "Өлшем: бұрынғы көрсеткіш, есептеу негізі белгісіз";
+        : "Өлшем: айлық оқу көрсеткіші; 60 секундтық өлшем ретінде расталмаған";
     const rows = [...(table?.rows || [])].map((r) =>
       [...r.cells].map((c) => {
         const select = c.querySelector("select");
