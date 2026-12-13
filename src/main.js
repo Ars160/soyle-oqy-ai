@@ -32,7 +32,10 @@ import {
   wordMastered,
 } from "./services/student-model.js";
 import { supabase, check, api } from "./services/supabase.js";
-import { restoreSession } from "./services/session-startup.js";
+import {
+  loadWorkspaceWithRecovery,
+  restoreSession,
+} from "./services/session-startup.js";
 import { confirmEntityDeletion } from "./pages/delete-dialog.js";
 import { selectImportedScope } from "./services/monitor-grades.js";
 import {
@@ -1437,7 +1440,11 @@ async function boot() {
       aiConfigured = !!health.aiConfigured;
     })
     .catch(() => {});
-  await restoreSession(loadWorkspace, {
+  const load = () =>
+    loadWorkspaceWithRecovery(loadWorkspace, supabase.auth, () => {
+      notice = "Кіру сессиясының мерзімі аяқталды. Қайта кіріңіз.";
+    });
+  await restoreSession(load, {
     loading() {
       sessionPhase = "loading";
       error = "";
