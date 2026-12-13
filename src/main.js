@@ -36,6 +36,10 @@ import { restoreSession } from "./services/session-startup.js";
 import { confirmEntityDeletion } from "./pages/delete-dialog.js";
 import { selectImportedScope } from "./services/monitor-grades.js";
 import {
+  selectAvailableAnalyticsScope,
+  availableAnalyticsScopes,
+} from "./services/analytics-scopes.js";
+import {
   loadWorkspace,
   saveSubmission,
   audioUrl,
@@ -212,6 +216,16 @@ function clearRecording() {
   flow.saved = false;
 }
 async function action(a) {
+  if (a === "analytics:available") {
+    if (!teacher()) throw new Error("Мұғалім аккаунты қажет.");
+    const scope = availableAnalyticsScopes(workspace, teacherState)[0];
+    if (scope) {
+      teacherState.year = scope.year;
+      teacherState.measurementBasis = scope.measurementBasis;
+      render();
+    }
+    return;
+  }
   if (a === "session:retry") return boot();
   if (await reviewAiAction(a, { root: app, api, esc })) return;
   if (a === "ui:back") {
@@ -282,6 +296,7 @@ async function action(a) {
       teacherState.classId = id;
       teacherState.studentId = "";
       selectImportedScope(workspace, teacherState, id);
+      selectAvailableAnalyticsScope(workspace, teacherState);
       page = "analytics";
     }
     if (kind === "minute") {
@@ -303,6 +318,7 @@ async function action(a) {
       teacherState.classId =
         workspace.members.find((m) => m.student_id === id)?.class_id || "";
       selectImportedScope(workspace, teacherState, teacherState.classId);
+      selectAvailableAnalyticsScope(workspace, teacherState);
       page = "analytics";
     }
     if (["class-archive", "student-archive"].includes(kind)) {
@@ -538,6 +554,7 @@ async function action(a) {
     if (teacher() && page === "analytics") {
       teacherState.classId = "";
       teacherState.studentId = "";
+      selectAvailableAnalyticsScope(workspace, teacherState);
     }
     if (page === "exercises" && !teacher()) {
       page = "vocab";
@@ -877,6 +894,7 @@ app.addEventListener("change", async (e) => {
       if (key === "classId") {
         teacherState.studentId = "";
         selectImportedScope(workspace, teacherState, teacherState.classId);
+        selectAvailableAnalyticsScope(workspace, teacherState);
       }
       featureState.year = teacherState.year;
       render();

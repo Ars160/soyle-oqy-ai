@@ -1,5 +1,6 @@
 import { calculationDetails } from "./measurement-explanation.js";
 import { icon } from "./design.js";
+import { availableAnalyticsScopes } from "../services/analytics-scopes.js";
 import { readingFacts } from "../services/reading-facts.js";
 import { RUBRICS } from "../services/assessment.js";
 import { featureState } from "./features.js";
@@ -67,7 +68,7 @@ export function teacherAnalytics(w, h) {
   const unit =
     basis === "correct_60s"
       ? "60 секундта дұрыс оқылған сөз"
-      : "Бұрынғы көрсеткіш (негізі белгісіз)";
+      : "Айлық оқу көрсеткіші";
   featureState.demo = false;
   featureState.year = Number(s.year);
   const classes = w.classes.filter((c) => !c.archived_at || c.id === s.classId);
@@ -142,12 +143,14 @@ export function teacherAnalytics(w, h) {
     works.length === 0 && measurementCount > 0
       ? metric(measurementCount, "Айлық көрсеткіш") +
         metric(avg.filter(Number.isFinite).length, "Дерегі бар ай")
-      : metric(works.length, "Жіберілген жұмыс") +
-        metric(reviews.length, "Тексерілген жұмыс");
-  const monthlyHint =
-    basis === "correct_60s" && !avg.some(Number.isFinite)
-      ? '<div class="learner-note"><strong>Графикке дерек қашан түседі?</strong><p>Оқушы толық 60 секунд оқып, жұмысты жібереді. Мұғалім оны тексеріп сақтағанда, дұрыс оқылған сөз саны графикке автоматты түседі.</p><p>10–20 секундтық жазба бұл айлық өлшемге кірмейді. Оның нақты нәтижесі оқушының жеке көрсеткіштерінде көрінеді.</p></div>'
-      : "";
+      : metric(works.length || "Әзірге жоқ", "Жіберілген жұмыс") +
+        metric(reviews.length || "Әзірге жоқ", "Тексерілген жұмыс");
+  const alternative = availableAnalyticsScopes(w, s).find(
+    (a) => a.year !== Number(s.year) || a.measurementBasis !== basis,
+  );
+  const monthlyHint = !avg.some(Number.isFinite)
+    ? `<div class="learner-note"><strong>Таңдалған жыл мен оқу түрінде көрсеткіш жоқ</strong><p>${basis === "correct_60s" ? "Бұл бөлімге мұғалім тексерген толық 60 секундтық оқу нәтижелері түседі. Айлық кесте бөлек көрсетіледі." : "Бұл жылға айлық кесте әлі толтырылмаған."}</p>${alternative ? btn(`Дерегі бар кестені ашу (${alternative.year}–${alternative.year + 1})`, "analytics:available", "outline") : "<p>Алғашқы нәтижені енгізіңіз немесе оқушы жұмысын тексеріңіз.</p>"}</div>`
+    : "";
   const scopeLabel =
     student?.full_name ||
     classes.find((c) => c.id === s.classId)?.name ||
@@ -163,13 +166,14 @@ export function teacherAnalytics(w, h) {
   const hasImported = classes.some(
     (c) => (!s.classId || c.id === s.classId) && importedMonitor(w, c.id),
   );
-  const importNotice = hasImported
-    ? '<p class="field-hint">Үлгі деректер: бұл көрсеткіштер нақты аудиожұмыстардан алынбаған.</p>'
-    : "";
-  return `<div class="page-intro"><div><h1>Аналитика</h1><p>Жалпы қорытындыдан сынып пен оқушының жеке нәтижесіне дейін.</p></div>${btn(icon("book") + " PDF / басып шығару", "feature:print")}</div><section class="card teacher-filterbar">${w.assessmentReady ? `<label>Өлшеу түрі<select data-teacher-filter="measurementBasis"><option value="correct_60s" ${basis === "correct_60s" ? "selected" : ""}>60 секундта дұрыс оқылған сөз</option><option value="legacy" ${basis === "legacy" ? "selected" : ""}>Бұрынғы көрсеткіш (негізі белгісіз)</option></select></label>` : ""}<label>Сынып<select data-teacher-filter="classId">${opts(classes, s.classId, "Барлық сыныптар")}</select></label><label>Оқушы<select data-teacher-filter="studentId">${opts(eligible, s.studentId, "Барлық оқушылар")}</select></label><label>Оқу жылы<input type="number" min="2020" max="2100" data-teacher-filter="year" value="${s.year}"></label></section>${importNotice}<div class="section-heading"><h2>${esc(scopeLabel)}</h2></div><div class="teacher-metrics">${metric(people.length, "Оқушы")}${activityMetrics}${metric(latest.latest ?? "—", "Соңғы айлық орташа · " + unit)}</div>${
+  const importNotice =
+    hasImported && basis === "legacy" && measurementCount > 0
+      ? '<p class="field-hint">Үлгі деректер: бұл көрсеткіштер нақты аудиожұмыстардан алынбаған.</p>'
+      : "";
+  return `<div class="page-intro"><div><h1>Аналитика</h1><p>Жалпы қорытындыдан сынып пен оқушының жеке нәтижесіне дейін.</p></div>${btn(icon("book") + " PDF / басып шығару", "feature:print")}</div><section class="card teacher-filterbar">${w.assessmentReady ? `<label>Көрсеткіш түрі<select data-teacher-filter="measurementBasis"><option value="correct_60s" ${basis === "correct_60s" ? "selected" : ""}>60 секундтық оқу нәтижелері</option><option value="legacy" ${basis === "legacy" ? "selected" : ""}>Айлық оқу көрсеткіштері</option></select></label>` : ""}<label>Сынып<select data-teacher-filter="classId">${opts(classes, s.classId, "Барлық сыныптар")}</select></label><label>Оқушы<select data-teacher-filter="studentId">${opts(eligible, s.studentId, "Барлық оқушылар")}</select></label><label>Оқу жылы<input type="number" min="2020" max="2100" data-teacher-filter="year" value="${s.year}"></label></section>${importNotice}<div class="section-heading"><h2>${esc(scopeLabel)}</h2></div><div class="teacher-metrics">${metric(people.length, "Оқушы")}${activityMetrics}${metric(latest.latest ?? "Дерек жоқ", "Соңғы айлық орташа · " + unit)}</div>${
     !people.length
       ? '<section class="card empty-state"><h2>Оқушы жоқ</h2><p>Сыныпты таңдаңыз немесе оқушы қосыңыз.</p></section>'
-      : `<section class="card"><h2>${student ? "Оқушының" : "Таңдалған оқушылардың орташа"} көрсеткіші · ${unit}</h2><p class="muted">${s.year}–${Number(s.year) + 1} · Кесте мен тексерілген 60 секундтық оқу нәтижелері. Бос айлар толтырылмайды.</p>${monthlyHint}${readingChart(avg, { esc, title: "Оқу жылдамдығының өзгеруі", unit })}<p class="field-hint">${basis === "correct_60s" ? "Тек толық 60 секундта дұрыс оқылған сөз санын енгізіңіз. Қысқа жазбаның болжамы бұл графикке кірмейді." : "Бұл бұрын енгізілген сандар. Олардың жалпы сөз не дұрыс сөз саны екені белгісіз; жаңа өлшеммен араластырылмайды."}</p>${calculationDetails(rows, avg, student, esc, basis)}</section>${
+      : `<section class="card"><h2>${student ? "Оқушының" : "Таңдалған оқушылардың орташа"} көрсеткіші · ${unit}</h2><p class="muted">${s.year}–${Number(s.year) + 1} · ${basis === "legacy" ? "Айлық кестеде сақталған көрсеткіштер" : "Кесте мен тексерілген 60 секундтық оқу нәтижелері"}. Бос айлар толтырылмайды.</p>${monthlyHint}${avg.some(Number.isFinite) ? readingChart(avg, { esc, title: "Оқу жылдамдығының өзгеруі", unit }) : ""}<p class="field-hint">${basis === "correct_60s" ? "Тек толық 60 секундта дұрыс оқылған сөз санын енгізіңіз. Қысқа жазбаның болжамы бұл графикке кірмейді." : "Бұл бұрын енгізілген сандар. Олардың жалпы сөз не дұрыс сөз саны екені белгісіз; жаңа өлшеммен араластырылмайды."}</p>${calculationDetails(rows, avg, student, esc, basis)}</section>${
           student
             ? `<section class="card">${readingProgress(scoped, student.id, { esc, date, metric })}<h3>Сөздік және ұпай</h3><p>${scoped.vocabulary.length} сөз · ${scoped.vocabulary.filter((v) => v.status === "mastered").length} меңгерілген · ${(w.rewards || []).filter((r) => r.student_id === student.id && r.status === "approved").reduce((a, r) => a + Number(r.points || 0), 0)} бекітілген ұпай</p>${btn("Оқушының сөздігі", "lexicon:" + student.id)}</section>`
             : `<section class="card"><h2>Оқушылар бойынша</h2><div class="teacher-roster">${people
