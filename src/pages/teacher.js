@@ -134,6 +134,16 @@ export function teacherAnalytics(w, h) {
   const avg = monthlyAverage(rows),
     latest = measurementSummary(avg),
     student = people.length === 1 && s.studentId ? people[0] : null;
+  const measurementCount = rows.reduce(
+    (sum, row) => sum + row.values.filter(Number.isFinite).length,
+    0,
+  );
+  const activityMetrics =
+    works.length === 0 && measurementCount > 0
+      ? metric(measurementCount, "Айлық көрсеткіш") +
+        metric(avg.filter(Number.isFinite).length, "Дерегі бар ай")
+      : metric(works.length, "Жіберілген жұмыс") +
+        metric(reviews.length, "Тексерілген жұмыс");
   const monthlyHint =
     basis === "correct_60s" && !avg.some(Number.isFinite)
       ? '<div class="learner-note"><strong>Графикке дерек қашан түседі?</strong><p>Оқушы толық 60 секунд оқып, жұмысты жібереді. Мұғалім оны тексеріп сақтағанда, дұрыс оқылған сөз саны графикке автоматты түседі.</p><p>10–20 секундтық жазба бұл айлық өлшемге кірмейді. Оның нақты нәтижесі оқушының жеке көрсеткіштерінде көрінеді.</p></div>'
@@ -156,7 +166,7 @@ export function teacherAnalytics(w, h) {
   const importNotice = hasImported
     ? '<p class="field-hint">Үлгі деректер: бұл көрсеткіштер нақты аудиожұмыстардан алынбаған.</p>'
     : "";
-  return `<div class="page-intro"><div><h1>Аналитика</h1><p>Жалпы қорытындыдан сынып пен оқушының жеке нәтижесіне дейін.</p></div>${btn(icon("book") + " PDF / басып шығару", "feature:print")}</div><section class="card teacher-filterbar">${w.assessmentReady ? `<label>Өлшеу түрі<select data-teacher-filter="measurementBasis"><option value="correct_60s" ${basis === "correct_60s" ? "selected" : ""}>60 секундта дұрыс оқылған сөз</option><option value="legacy" ${basis === "legacy" ? "selected" : ""}>Бұрынғы көрсеткіш (негізі белгісіз)</option></select></label>` : ""}<label>Сынып<select data-teacher-filter="classId">${opts(classes, s.classId, "Барлық сыныптар")}</select></label><label>Оқушы<select data-teacher-filter="studentId">${opts(eligible, s.studentId, "Барлық оқушылар")}</select></label><label>Оқу жылы<input type="number" min="2020" max="2100" data-teacher-filter="year" value="${s.year}"></label></section>${importNotice}<div class="section-heading"><h2>${esc(scopeLabel)}</h2></div><div class="teacher-metrics">${metric(people.length, "Оқушы")}${metric(works.length, "Жіберілген жұмыс")}${metric(reviews.length, "Тексерілген жұмыс")}${metric(latest.latest ?? "—", "Соңғы айлық орташа · " + unit)}</div>${
+  return `<div class="page-intro"><div><h1>Аналитика</h1><p>Жалпы қорытындыдан сынып пен оқушының жеке нәтижесіне дейін.</p></div>${btn(icon("book") + " PDF / басып шығару", "feature:print")}</div><section class="card teacher-filterbar">${w.assessmentReady ? `<label>Өлшеу түрі<select data-teacher-filter="measurementBasis"><option value="correct_60s" ${basis === "correct_60s" ? "selected" : ""}>60 секундта дұрыс оқылған сөз</option><option value="legacy" ${basis === "legacy" ? "selected" : ""}>Бұрынғы көрсеткіш (негізі белгісіз)</option></select></label>` : ""}<label>Сынып<select data-teacher-filter="classId">${opts(classes, s.classId, "Барлық сыныптар")}</select></label><label>Оқушы<select data-teacher-filter="studentId">${opts(eligible, s.studentId, "Барлық оқушылар")}</select></label><label>Оқу жылы<input type="number" min="2020" max="2100" data-teacher-filter="year" value="${s.year}"></label></section>${importNotice}<div class="section-heading"><h2>${esc(scopeLabel)}</h2></div><div class="teacher-metrics">${metric(people.length, "Оқушы")}${activityMetrics}${metric(latest.latest ?? "—", "Соңғы айлық орташа · " + unit)}</div>${
     !people.length
       ? '<section class="card empty-state"><h2>Оқушы жоқ</h2><p>Сыныпты таңдаңыз немесе оқушы қосыңыз.</p></section>'
       : `<section class="card"><h2>${student ? "Оқушының" : "Таңдалған оқушылардың орташа"} көрсеткіші · ${unit}</h2><p class="muted">${s.year}–${Number(s.year) + 1} · Кесте мен тексерілген 60 секундтық оқу нәтижелері. Бос айлар толтырылмайды.</p>${monthlyHint}${readingChart(avg, { esc, title: "Оқу жылдамдығының өзгеруі", unit })}<p class="field-hint">${basis === "correct_60s" ? "Тек толық 60 секундта дұрыс оқылған сөз санын енгізіңіз. Қысқа жазбаның болжамы бұл графикке кірмейді." : "Бұл бұрын енгізілген сандар. Олардың жалпы сөз не дұрыс сөз саны екені белгісіз; жаңа өлшеммен араластырылмайды."}</p>${calculationDetails(rows, avg, student, esc, basis)}</section>${
@@ -166,7 +176,19 @@ export function teacherAnalytics(w, h) {
                 .map((p) => {
                   const history = readingHistory(w, p.id),
                     latestReading = history.find((r) => r.metrics);
-                  return `<div class="teacher-student-row"><strong>${esc(p.full_name)}</strong><span>${works.filter((r) => r.student_id === p.id).length} жұмыс · ${latestReading ? readingFacts(latestReading.review?.corrected_text ?? latestReading.submission.transcript, latestReading.submission.duration).actual : "Оқу дерегі жоқ"}</span>${btn("Жеке көрсеткіштері " + icon("arrow"), "teacher:student:" + p.id)}</div>`;
+                  const count = works.filter(
+                    (r) => r.student_id === p.id,
+                  ).length;
+                  const months =
+                    rows
+                      .find((r) => r.id === p.id)
+                      ?.values.filter(Number.isFinite).length || 0;
+                  const detail = count
+                    ? `${count} жұмыс · ${latestReading ? readingFacts(latestReading.review?.corrected_text ?? latestReading.submission.transcript, latestReading.submission.duration).actual : "Оқу жазбасы жоқ"}`
+                    : months
+                      ? `${months} айлық көрсеткіш`
+                      : "Әзірге нәтиже жоқ";
+                  return `<div class="teacher-student-row"><strong>${esc(p.full_name)}</strong><span>${esc(detail)}</span>${btn("Жеке көрсеткіштері " + icon("arrow"), "teacher:student:" + p.id)}</div>`;
                 })
                 .join("")}</div></section>`
         }<details class="card"><summary>Жұмыстар және мұғалімнің пікірлері · ${works.length}</summary>${

@@ -10,7 +10,7 @@
     "dev": "concurrently -k -n api,web \"node --watch server/index.js\" \"vite --host 127.0.0.1\"",
     "build": "vite build",
     "start": "node server/index.js",
-    "test": "node --test tests/analysis.test.js tests/server.test.js tests/database.test.js tests/learning.test.js tests/views.test.js tests/styles.test.js tests/monitor.test.js tests/design.test.js tests/management.test.js tests/feedback.test.js tests/student.test.js tests/student-results.test.js tests/assessment.test.js tests/session-startup.test.js tests/entity-deletion.test.js tests/deletion-database.test.js tests/monitor-grades.test.js",
+    "test": "node --test tests/analysis.test.js tests/server.test.js tests/database.test.js tests/learning.test.js tests/views.test.js tests/styles.test.js tests/monitor.test.js tests/design.test.js tests/management.test.js tests/feedback.test.js tests/student.test.js tests/student-results.test.js tests/assessment.test.js tests/session-startup.test.js tests/entity-deletion.test.js tests/deletion-database.test.js tests/monitor-grades.test.js tests/analytics-summary.test.js",
     "setup:teacher": "node scripts/create-teacher.js",
     "format": "prettier --write src server scripts tests vite.config.js index.html package.json"
   },
