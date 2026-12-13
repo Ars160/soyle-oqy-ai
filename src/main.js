@@ -18,6 +18,7 @@ import { bindStudentLoginEditor, classroomFilters } from "./pages/classroom.js";
 import { teacherState } from "./pages/teacher.js";
 import "./styles/teacher.css";
 import { friendlyError, feedbackMarkup } from "./services/feedback.js";
+import { resolveLoginEmail } from "./services/login.js";
 import "./styles/feedback.css";
 import "./styles/student.css";
 import "./styles/student-results.css";
@@ -1172,12 +1173,9 @@ app.addEventListener("submit", async (e) => {
     }
     switch (form.dataset.form) {
       case "login": {
-        const login = data.login.trim();
         check(
           await supabase.auth.signInWithPassword({
-            email: login.includes("@")
-              ? login
-              : login + "@students.soyle.invalid",
+            email: resolveLoginEmail(data.login),
             password: data.password,
           }),
         );

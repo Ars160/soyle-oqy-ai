@@ -1,5 +1,6 @@
 import { calculationDetails } from "./measurement-explanation.js";
 import { icon } from "./design.js";
+import { teacherLoginAlias } from "../services/login.js";
 import { availableAnalyticsScopes } from "../services/analytics-scopes.js";
 import { readingFacts } from "../services/reading-facts.js";
 import { RUBRICS } from "../services/assessment.js";
@@ -59,8 +60,9 @@ export function taskNavigation(page) {
     .join("")}</nav>`;
 }
 export function teacherProfile(w, { esc }) {
+  const alias = teacherLoginAlias(w.login);
   const passwordForm = `<section class="card teacher-profile"><h2>Құпиясөзді өзгерту</h2><form data-form="teacher-password"><label>Қазіргі құпиясөз<input type="password" name="currentPassword" required autocomplete="current-password"></label><label>Жаңа құпиясөз<input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><label>Жаңа құпиясөзді қайталаңыз<input type="password" name="confirmPassword" required minlength="8" maxlength="128" autocomplete="new-password"></label><p class="field-hint">Кемінде 8 таңба. Өзгерткен соң жаңа құпиясөзбен қайта кіресіз.</p><button>Құпиясөзді өзгерту</button></form></section>`;
-  return `<div class="page-intro"><div><h1>Менің профилім</h1><p>Мұғалім аккаунты және оқу кеңістігі.</p></div></div><section class="card teacher-profile"><span class="tile-icon">${icon("user")}</span><h2>${esc(w.profile.full_name)}</h2><p>Мұғалім</p><dl><dt>Email</dt><dd>${esc(w.login || "—")}</dd><dt>Сыныптар</dt><dd>${w.classes.filter((c) => !c.archived_at).length}</dd><dt>Оқушылар</dt><dd>${w.profiles.filter((p) => p.role === "student" && !p.archived_at).length}</dd></dl><form data-form="teacher-profile"><label>Аты-жөні<input name="name" value="${esc(w.profile.full_name)}" required maxlength="120"></label><button>Өзгерістерді сақтау</button></form><p class="field-hint">Оқу жұмыстары мен нәтижелер аккаунтыңызда сақталады.</p></section>${passwordForm}<details class="card"><summary>Қосымша мүмкіндіктер</summary><p>Қорғауға арналған мысал көрсетілім.</p>${btn("Байқау көрсетілімі", "page:showcase")}</details>`;
+  return `<div class="page-intro"><div><h1>Менің профилім</h1><p>Мұғалім аккаунты және оқу кеңістігі.</p></div></div><section class="card teacher-profile"><span class="tile-icon">${icon("user")}</span><h2>${esc(w.profile.full_name)}</h2><p>Мұғалім</p><dl><dt>${alias ? "Логин" : "Email"}</dt><dd>${esc(alias || w.login || "—")}</dd><dt>Сыныптар</dt><dd>${w.classes.filter((c) => !c.archived_at).length}</dd><dt>Оқушылар</dt><dd>${w.profiles.filter((p) => p.role === "student" && !p.archived_at).length}</dd></dl><form data-form="teacher-profile"><label>Аты-жөні<input name="name" value="${esc(w.profile.full_name)}" required maxlength="120"></label><button>Өзгерістерді сақтау</button></form><p class="field-hint">Оқу жұмыстары мен нәтижелер аккаунтыңызда сақталады.</p></section>${passwordForm}<details class="card"><summary>Қосымша мүмкіндіктер</summary><p>Қорғауға арналған мысал көрсетілім.</p>${btn("Байқау көрсетілімі", "page:showcase")}</details>`;
 }
 export function teacherAnalytics(w, h) {
   const { esc, date, metric, button } = h,
