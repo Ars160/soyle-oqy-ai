@@ -603,6 +603,13 @@ async function action(a) {
         workspace.classes[0];
       flow.grade = c?.grade || 1;
     }
+    if (teacher() && page === "class") {
+      // Refresh the roster before starting its optional API request, so it
+      // is not requested once for the old workspace and again for the new one.
+      await refresh();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     render();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (
