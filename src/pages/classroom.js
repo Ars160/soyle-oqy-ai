@@ -58,7 +58,7 @@ export function classroomView(w, { esc, field, button, name }) {
     ) +
     (selected
       ? teacherLevels(w, selected.id, esc)
-      : unassignedStudents(w, esc, studentEditor))
+      : `<div data-unassigned-region>${w.unassignedLoaded === false ? '<p class="field-hint" role="status">Сыныпсыз оқушылар тізімі жүктелуде…</p>' : unassignedStudents(w, esc, studentEditor)}</div>`)
   );
 }
 function unassignedStudents(w, esc, studentEditor) {
@@ -72,23 +72,32 @@ function unassignedStudents(w, esc, studentEditor) {
 }
 
 export function bindStudentLoginEditor(app, api) {
-  app.addEventListener("toggle", async ({ target }) => {
-    if (!target.open) return;
-    const form = target.querySelector(':scope > form[data-form="student-edit"]');
-    if (!form || form.dataset.loginState) return;
-    const status = form.querySelector('[role="status"]');
-    form.dataset.loginState = "loading";
-    status.textContent = "Логин жүктелуде…";
-    try {
-      const { login } = await api("/students/" + form.dataset.id + "/login", { method: "GET" });
-      form.elements.login.defaultValue = login;
-      form.elements.login.disabled = false;
-      form.querySelector("button").disabled = false;
-      form.dataset.loginState = "ready";
-      status.textContent = "";
-    } catch (error) {
-      delete form.dataset.loginState;
-      status.textContent = error.message + " Қайталау үшін форманы жауып, қайта ашыңыз.";
-    }
-  }, true);
+  app.addEventListener(
+    "toggle",
+    async ({ target }) => {
+      if (!target.open) return;
+      const form = target.querySelector(
+        ':scope > form[data-form="student-edit"]',
+      );
+      if (!form || form.dataset.loginState) return;
+      const status = form.querySelector('[role="status"]');
+      form.dataset.loginState = "loading";
+      status.textContent = "Логин жүктелуде…";
+      try {
+        const { login } = await api("/students/" + form.dataset.id + "/login", {
+          method: "GET",
+        });
+        form.elements.login.defaultValue = login;
+        form.elements.login.disabled = false;
+        form.querySelector("button").disabled = false;
+        form.dataset.loginState = "ready";
+        status.textContent = "";
+      } catch (error) {
+        delete form.dataset.loginState;
+        status.textContent =
+          error.message + " Қайталау үшін форманы жауып, қайта ашыңыз.";
+      }
+    },
+    true,
+  );
 }

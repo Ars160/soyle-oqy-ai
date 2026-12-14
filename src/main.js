@@ -14,7 +14,11 @@ import "./styles/refinements.css";
 import { measurementKey } from "./pages/monitor-controls.js";
 import { shellHeader } from "./pages/design.js";
 import { createViews, viewFilters } from "./pages/views.js";
-import { bindStudentLoginEditor, classroomFilters } from "./pages/classroom.js";
+import {
+  bindStudentLoginEditor,
+  classroomFilters,
+  classroomView,
+} from "./pages/classroom.js";
 import { teacherState } from "./pages/teacher.js";
 import "./styles/teacher.css";
 import { friendlyError, feedbackMarkup } from "./services/feedback.js";
@@ -45,6 +49,7 @@ import {
 } from "./services/analytics-scopes.js";
 import {
   loadWorkspace,
+  loadUnassigned,
   saveSubmission,
   audioUrl,
 } from "./services/repository.js";
@@ -180,6 +185,34 @@ function render() {
   document.body.classList.toggle("navigation-open", menuOpen);
   app.innerHTML = `${shellHeader(workspace, page, esc)}<main id="main-content" class="content ${workspace ? "page-" + page.split(":")[0] : ""}">${feedbackMarkup(error || notice, !!error, esc)}${!supabase ? setup() : !workspace ? login() : content()}</main>${workspace ? nav() : ""}`;
   if (menuOpen) app.querySelector(".drawer-close")?.focus();
+  hydrateClassExtras();
+}
+function hydrateClassExtras() {
+  const current = workspace;
+  if (
+    page !== "class" ||
+    classroomFilters.classId ||
+    current?.profile.role !== "teacher" ||
+    current.unassignedLoaded ||
+    current.unassignedPending
+  )
+    return;
+  current.unassignedPending = true;
+  void loadUnassigned(current)
+    .then(() => {
+      if (workspace !== current || page !== "class" || classroomFilters.classId)
+        return;
+      const region = app.querySelector("[data-unassigned-region]");
+      if (!region) return;
+      const template = document.createElement("template");
+      template.innerHTML = classroomView(current, { esc, field, button, name });
+      region.replaceWith(
+        template.content.querySelector("[data-unassigned-region]"),
+      );
+    })
+    .catch((e) => {
+      current.unassignedError = friendlyError(e);
+    });
 }
 function showError(value, origin) {
   error = friendlyError(value);
@@ -993,7 +1026,11 @@ app.addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target,
     data = Object.fromEntries(new FormData(form));
-  if (form.dataset.form === "student-edit" && form.dataset.loginState !== "ready") return;
+  if (
+    form.dataset.form === "student-edit" &&
+    form.dataset.loginState !== "ready"
+  )
+    return;
   if (form.dataset.submitting === "true") return;
   const submit = form.querySelector('button[type="submit"],button:not([type])');
   if (!submit) return;
@@ -1157,7 +1194,10 @@ app.addEventListener("submit", async (e) => {
       return;
     }
     if (editing) {
-      if (editing === "students" && data.login === form.elements.login.defaultValue)
+      if (
+        editing === "students" &&
+        data.login === form.elements.login.defaultValue
+      )
         delete data.login;
       await api(`/${editing}/${encodeURIComponent(form.dataset.id)}`, {
         method: "PATCH",

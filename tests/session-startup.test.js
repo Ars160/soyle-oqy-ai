@@ -1,6 +1,119 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  loadWorkspaceData,
+  loadUnassignedStudents,
+} from "../src/services/workspace-loader.js";
+
+test("workspace starts independent groups together and keeps class extras off startup", async () => {
+  const started = [];
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  const result = loadWorkspaceData({
+    async loadBase() {
+      started.push("base");
+      await gate;
+      return {
+        profile: { role: "teacher" },
+        tasks: [],
+        profiles: [],
+        classes: [],
+      };
+    },
+    async loadFeatures() {
+      started.push("features");
+      await gate;
+      return { overrides: [], measurements: [1] };
+    },
+    async loadLearning(base) {
+      started.push("learning");
+      await gate;
+      await base;
+      return { rewards: [2] };
+    },
+  });
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.deepEqual(started, ["base", "features", "learning"]);
+  release();
+  const w = await result;
+  assert.deepEqual(w.measurements, [1]);
+  assert.deepEqual(w.rewards, [2]);
+  assert.equal(w.unassignedLoaded, false);
+  assert.deepEqual(w.unassigned, []);
+  await loadUnassignedStudents(w, async () => ({
+    profiles: [{ id: "student", role: "student" }],
+  }));
+  assert.equal(w.unassignedLoaded, true);
+  assert.equal(w.profiles[0].id, "student");
+  await loadUnassignedStudents(w, () => {
+    throw Error("must not repeat");
+  });
+  assert.equal(w.unassignedError, "");
+});
+
+test("parallel loading retains student publication rules and propagates access errors", async () => {
+  const base = {
+    profile: { role: "student" },
+    profiles: [],
+    classes: [{ id: "own" }],
+    tasks: [{ id: "task", image: "/original" }],
+  };
+  const w = await loadWorkspaceData({
+    loadBase: () => base,
+    loadFeatures: () => ({
+      overrides: [
+        { class_id: "foreign", task_id: "task", image_url: "/wrong" },
+        {
+          class_id: "own",
+          task_id: "task",
+          image_url: "/own",
+          published: false,
+        },
+      ],
+    }),
+    loadLearning: async (value) => {
+      assert.equal(await value, base);
+      return {};
+    },
+  });
+  assert.equal(w.tasks[0].image, "/own");
+  assert.equal(w.tasks[0].published, false);
+  await loadUnassignedStudents(w, () => {
+    throw Error("student must not call admin API");
+  });
+  assert.equal(w.unassignedError, "");
+  await assert.rejects(
+    loadWorkspaceData({
+      loadBase: () => {
+        throw Error("jwt expired");
+      },
+      loadFeatures: () => ({ overrides: [] }),
+      loadLearning: async (value) => {
+        await value;
+        return {};
+      },
+    }),
+    /jwt expired/,
+  );
+});
+
+test("optional class API failure does not discard the loaded workspace", async () => {
+  const w = {
+    profile: { role: "teacher" },
+    profiles: [{ id: "existing" }],
+    unassigned: [],
+  };
+  await loadUnassignedStudents(w, async () => {
+    throw Error("Server unavailable");
+  });
+  assert.equal(w.unassignedLoaded, true);
+  assert.equal(w.unassignedError, "Server unavailable");
+  assert.deepEqual(w.profiles, [{ id: "existing" }]);
+});
+import {
   loadWorkspaceWithRecovery,
   restoreSession,
 } from "../src/services/session-startup.js";

@@ -10,7 +10,11 @@ export async function loadFeatures() {
     "task_overrides",
     "legacy_records",
   ];
-  const results = await Promise.all(tables.map((t) => db.from(t).select("*")));
+  const [results, basisCheck, gradeCheck] = await Promise.all([
+    Promise.all(tables.map((t) => db.from(t).select("*"))),
+    db.from("reading_measurements").select("measurement_basis").limit(0),
+    db.from("reading_measurements").select("teacher_grade").limit(0),
+  ]);
   if (
     results.some(
       (r) => r.error && ["PGRST205", "42703", "42P01"].includes(r.error.code),
@@ -24,20 +28,12 @@ export async function loadFeatures() {
       legacy: [],
     };
   const [exercises, measurements, overrides, legacy] = results.map(check);
-  const basisCheck = await db
-    .from("reading_measurements")
-    .select("measurement_basis")
-    .limit(0);
   if (
     basisCheck.error &&
     !["42703", "PGRST204", "PGRST205"].includes(basisCheck.error.code)
   )
     check(basisCheck);
   const assessmentReady = !basisCheck.error;
-  const gradeCheck = await db
-    .from("reading_measurements")
-    .select("teacher_grade")
-    .limit(0);
   if (
     gradeCheck.error &&
     !["42703", "PGRST204", "PGRST205"].includes(gradeCheck.error.code)

@@ -11,6 +11,7 @@ export async function loadStudentLearning(w) {
       leaderboard: [],
     };
   const [levels, wordProgress, rewards] = rows.map(check);
+  w = await w;
   const classroom =
     w.profile.role === "student"
       ? w.classes.find((c) =>

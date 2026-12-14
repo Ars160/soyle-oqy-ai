@@ -1,69 +1,60 @@
+import {
+  loadWorkspaceData,
+  loadUnassignedStudents,
+} from "./workspace-loader.js";
 import { loadFeatures } from "./features.js";
 import { loadStudentLearning } from "./student-learning.js";
 import { supabase as db, check, api } from "./supabase.js";
 export async function loadWorkspace() {
   const session = check(await db.auth.getSession()).session;
   if (!session) return null;
-  const profile = check(
-    await db.from("profiles").select("*").eq("id", session.user.id).single(),
+  return loadWorkspaceData({
+    async loadBase() {
+      const result = await Promise.all([
+        db.from("profiles").select("*").eq("id", session.user.id).single(),
+        db.from("classes").select("*").order("name"),
+        db.from("class_members").select("*"),
+        db.from("profiles").select("*"),
+        db.from("tasks").select("*").order("id"),
+        db
+          .from("submissions")
+          .select("*")
+          .order("created_at", { ascending: false }),
+        db.from("reviews").select("*"),
+        db.from("vocabulary").select("*"),
+      ]);
+      const [
+        profile,
+        classes,
+        members,
+        profiles,
+        tasks,
+        submissions,
+        reviews,
+        vocabulary,
+      ] = result.map(check);
+      return {
+        profile,
+        classes,
+        members,
+        profiles,
+        tasks,
+        submissions,
+        reviews,
+        vocabulary,
+        login: session.user.email?.endsWith("@students.soyle.invalid")
+          ? session.user.email.split("@")[0]
+          : session.user.email || "",
+      };
+    },
+    loadFeatures,
+    loadLearning: loadStudentLearning,
+  });
+}
+export function loadUnassigned(workspace) {
+  return loadUnassignedStudents(workspace, () =>
+    api("/students/unassigned", { method: "GET" }),
   );
-  const results = await Promise.all([
-    db.from("classes").select("*").order("name"),
-    db.from("class_members").select("*"),
-    db.from("profiles").select("*"),
-    db.from("tasks").select("*").order("id"),
-    db
-      .from("submissions")
-      .select("*")
-      .order("created_at", { ascending: false }),
-    db.from("reviews").select("*"),
-    db.from("vocabulary").select("*"),
-  ]);
-  const [classes, members, profiles, tasks, submissions, reviews, vocabulary] =
-    results.map(check);
-  const features = await loadFeatures();
-  let unassigned = [],
-    unassignedError = "";
-  if (profile.role === "teacher")
-    try {
-      unassigned =
-        (await api("/students/unassigned", { method: "GET" })).profiles || [];
-    } catch (error) {
-      unassignedError = error.message;
-    }
-  const effectiveTasks =
-    profile.role === "student"
-      ? tasks.map((t) => {
-          const o = features.overrides.find(
-            (o) =>
-              o.task_id === t.id && classes.some((c) => c.id === o.class_id),
-          );
-          return {
-            ...t,
-            image: o?.image_url || t.image,
-            published: o?.published ?? true,
-          };
-        })
-      : tasks;
-  const workspace = {
-    ...features,
-    profile,
-    login: session.user.email?.endsWith("@students.soyle.invalid")
-      ? session.user.email.split("@")[0]
-      : session.user.email || "",
-    classes,
-    members,
-    profiles: [
-      ...new Map([...profiles, ...unassigned].map((p) => [p.id, p])).values(),
-    ],
-    unassigned,
-    unassignedError,
-    tasks: effectiveTasks,
-    submissions,
-    reviews,
-    vocabulary,
-  };
-  return { ...workspace, ...(await loadStudentLearning(workspace)) };
 }
 export async function saveSubmission(row, blob) {
   const ext = blob.type.includes("mp4")
