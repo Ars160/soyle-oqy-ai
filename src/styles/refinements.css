@@ -116,23 +116,34 @@
   color: #9a4242;
   border-color: #e4caca;
 }
-.card > .grid:has(:is([data-view-filter], [data-classroom-filter])) {
+.card
+  > .grid:has(
+    :is([data-view-filter], [data-classroom-filter], [data-feature^="library"])
+  ) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   gap: 14px;
   align-items: end;
 }
-.card > .grid :is([data-view-filter], [data-classroom-filter]) {
+.card
+  > .grid
+  :is([data-view-filter], [data-classroom-filter], [data-feature^="library"]) {
   width: 100%;
   min-width: 0;
 }
-.card > .grid:has(:is([data-view-filter], [data-classroom-filter])) > label {
+.card
+  > .grid:has(
+    :is([data-view-filter], [data-classroom-filter], [data-feature^="library"])
+  )
+  > label {
   margin: 0;
   min-width: 0;
   font-size: 12px;
   line-height: 1.6;
 }
 .card
-  > .grid:has(:is([data-view-filter], [data-classroom-filter]))
+  > .grid:has(
+    :is([data-view-filter], [data-classroom-filter], [data-feature^="library"])
+  )
   > label
   > :is(input, select) {
   margin-top: 7px;
@@ -167,10 +178,23 @@
   .crud-editor > summary {
     padding: 14px;
   }
-  .card > .grid:has(:is([data-view-filter], [data-classroom-filter])) {
+  .card
+    > .grid:has(
+      :is(
+        [data-view-filter],
+        [data-classroom-filter],
+        [data-feature^="library"]
+      )
+    ) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .card > .grid :is([data-view-filter], [data-classroom-filter]) {
+  .card
+    > .grid
+    :is(
+      [data-view-filter],
+      [data-classroom-filter],
+      [data-feature^="library"]
+    ) {
     font-size: 16px;
   }
   .progress-heading {
