@@ -943,6 +943,11 @@ app.addEventListener("change", async (e) => {
       )
         return;
       featureState[key] = value;
+      if (key === "libraryGrade") featureState.libraryClass = "";
+      if (key === "libraryClass" && value) {
+        const selected = workspace.classes.find((c) => c.id === value);
+        if (selected) featureState.libraryGrade = String(selected.grade);
+      }
       if (["classId", "year", "monitorStudent", "demo"].includes(key))
         featureState.monitorPoint = -1;
       if (key === "classId") featureState.monitorStudent = "";

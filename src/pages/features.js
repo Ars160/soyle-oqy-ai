@@ -1,4 +1,5 @@
 import cards from "../data/cards.json";
+import { pictureLibrary } from "./picture-library.js";
 import { audioPlayer } from "./audio-player.js";
 import { monitorView } from "./monitor.js";
 import { readingProgress } from "./progress-reading.js";
@@ -12,6 +13,9 @@ import {
 } from "../services/learning.js";
 export const featureState = {
   classId: "",
+  libraryGrade: "",
+  libraryClass: "",
+  libraryQuery: "",
   year: schoolYear(),
   anonymous: false,
   demo: false,
@@ -116,19 +120,7 @@ export function featureView(
   if (page === "monitor") return monitorView(w, s, { esc, button, metric });
   if (page === "library") {
     if (!teacher) return "<p>Кітапхана баптаулары мұғалімге арналған.</p>";
-    if (!classroom) return "<p>Алдымен сынып ашыңыз.</p>";
-    return `<h2>🖼️ Педагогикалық кітапхана</h2><label>Сынып<select data-feature="classId">${w.classes.map((c) => `<option value="${c.id}" ${c.id === classroom.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>${cards
-      .filter((c) => c.grade === classroom.grade)
-      .map((c) => {
-        const override = w.overrides.find(
-          (o) => o.class_id === classroom.id && o.task_id === c.id,
-        );
-        return card(
-          `${esc(c.id)} · ${esc(c.title)}`,
-          `<img class="task-image" src="${esc(override?.image_url || "/" + c.image_path)}" alt="${esc(c.title)}"><p>${esc(c.learning_goal)}</p><ol>${c.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ol><p>Мақсатты сөздер: ${c.target_words.map(esc).join(", ")}</p><p>${esc(c.speaking_task)} · ${c.min_sentences}–${c.max_sentences} сөйлем</p><form data-form="card-image" data-task="${c.id}" data-class="${classroom.id}"><label>Сынып үшін суретті ауыстыру (PNG/JPEG/WebP, 1 МБ дейін)<input type="file" name="image" accept="image/png,image/jpeg,image/webp"></label><label><input name="published" type="checkbox" ${override?.published === false ? "" : "checked"}> Оқушыларға жарияланған</label><button>Сақтау</button></form>`,
-        );
-      })
-      .join("")}`;
+    return pictureLibrary(cards, w, s, { esc, card });
   }
   if (page === "transfer")
     return `<h2>📦 Деректер және есептер</h2><div class="row">${button("JSON резервтік көшірме", "feature:export")}${button("PDF / басып шығару", "feature:print", "secondary")}</div>${teacher ? card("Ескі браузерлік нұсқадан импорт", `<p>Импорт алдында резервтік көшірме алыңыз. Ескі және жаңа сайттың домені/порты бөлек болса, ескі сайтта экспорттау керек. Аккаунттар мен жеке кодтар көшірілмейді; оқушыны өзіңіз сәйкестендіресіз.</p>${button("Осы браузердегі ескі деректерді оқу", "feature:legacy-local", "secondary")}<label>Немесе бұрынғы JSON файлын таңдау<input id="legacyFile" type="file" accept="application/json,.json"></label>${s.legacy ? `<form data-form="legacy"><p>${s.legacy.students.length} ескі оқушы, ${s.legacy.submissions.length} жұмыс, ${s.legacy.words.length} сөз табылды.</p><label>Ескі оқушы<select name="oldId">${s.legacy.students.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select></label><label>Жаңа аккаунт<select name="studentId" required>${options}</select></label><label>School year (start)<input type="number" name="schoolYear" min="2020" max="2100" value="2025"></label><p>Таңдалған екі оқушының бір адам екенін тексеріңіз. Ескі жұмыстар архив ретінде, сөздері сөздікке көшіріледі. Аудио осы браузердің ескі IndexedDB қорында болса ғана тіркеледі.</p><button>Сәйкестендіріп импорттау</button></form>` : ""}`) : ""}${card("Көшірілген жұмыстар архиві", w.legacy.map((r) => `<div class="task"><b>${esc(name(r.student_id))}</b><p>${esc(r.payload.title || r.payload.taskId || r.legacy_id)} · ${esc(r.payload.date || "")}</p><p>${esc(r.payload.text || r.payload.transcript || "")}</p>${r.audio_path ? audioPlayer("legacy:" + r.id, r.payload.duration || r.payload.seconds || 0, { title: "Архивтегі жазба" }) : '<p class="muted">Аудио қолжетімсіз.</p>'}</div>`).join("") || "Әзірге көшірілген жұмыс жоқ.")}`;

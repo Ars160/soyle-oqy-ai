@@ -132,6 +132,12 @@ async function oldAudio(id) {
   });
 }
 export async function featureAction(action, w) {
+  if (action === "library-clear") {
+    featureState.libraryGrade = "";
+    featureState.libraryClass = "";
+    featureState.libraryQuery = "";
+    return;
+  }
   if (action.startsWith("month:")) {
     const i = Number(action.slice(6));
     if (Number.isInteger(i) && i >= 0 && i < 8) featureState.monitorPoint = i;

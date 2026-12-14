@@ -1,6 +1,57 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "vite";
+import { pictureLibrary } from "../src/pages/picture-library.js";
+test("picture library browses all grades without requiring existing classrooms", () => {
+  const cards = [1, 2, 3, 4].map((grade) => ({
+    id: `G${grade}`,
+    grade,
+    title: `Topic ${grade}`,
+    learning_goal: "Goal",
+    target_words: ["word"],
+    questions: [],
+    image_path: "image.png",
+    speaking_task: "Speak",
+    min_sentences: 2,
+    max_sentences: 4,
+  }));
+  const w = {
+    classes: [
+      { id: "c1", grade: 1, name: "1 A" },
+      { id: "archived", grade: 2, name: "Old", archived_at: "2026-01-01" },
+    ],
+    overrides: [
+      {
+        class_id: "c1",
+        task_id: "G1",
+        image_url: "/custom.png",
+        published: false,
+      },
+    ],
+  };
+  const helpers = {
+    esc: String,
+    card: (title, body) => `<article>${title}${body}</article>`,
+  };
+  let html = pictureLibrary(cards, w, {}, helpers);
+  assert.equal((html.match(/<article>/g) || []).length, 4);
+  assert.doesNotMatch(html, /data-form="card-image"/);
+  assert.doesNotMatch(html, /value="archived"/);
+  html = pictureLibrary(
+    cards,
+    { ...w, classes: [] },
+    { libraryGrade: "3" },
+    helpers,
+  );
+  assert.match(html, /G3/);
+  assert.doesNotMatch(html, /G2/);
+  html = pictureLibrary(cards, w, { libraryClass: "c1" }, helpers);
+  assert.equal((html.match(/<article>/g) || []).length, 1);
+  assert.match(html, /src="\/custom.png"/);
+  assert.match(html, /data-class="c1"/);
+  html = pictureLibrary(cards, w, { libraryQuery: "not found" }, helpers);
+  assert.match(html, /empty-state/);
+});
 test("restored sections and review rubric render for teacher and student", async () => {
   const vite = await createServer({
     server: { middlewareMode: true },
