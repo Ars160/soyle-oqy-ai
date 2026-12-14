@@ -535,3 +535,8 @@ button.danger-button:focus-visible {
 .measurements-table tr > :last-child {
   width: 135px;
 }
+@media (max-width: 640px) {
+  .picture-library-filters .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
